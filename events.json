@@ -1,23 +1,7 @@
 {
- "generated": 1795860700,
+ "generated": 1795891766,
  "source": "Ticket Tailor (public event info only)",
  "events": [
-  {
-   "id": "ev_8759619",
-   "name": "BRUNCH, PLEASE!",
-   "theme": "",
-   "date": "2026-11-28",
-   "day": "Sat",
-   "time": "10AM",
-   "start_iso": "2026-11-28T10:00:00-05:00",
-   "label": "Sat Nov 28, 2026 10:00 AM",
-   "from_price": 28.0,
-   "left": 0,
-   "badge": "SOLD OUT",
-   "sold_out": true,
-   "url": "https://tickets.brunchplz.com/events/brickyardonmain/2328666",
-   "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8759619/chk/6d0edf2a7b787358e6a3dbe63762edd4/"
-  },
   {
    "id": "ev_8759620",
    "name": "BRUNCH, PLEASE!",
@@ -220,8 +204,8 @@
    "start_iso": "2027-01-10T10:00:00-05:00",
    "label": "Sun Jan 10, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 40,
-   "badge": "40 left",
+   "left": 38,
+   "badge": "38 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2424219",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9110194/chk/3061d71ed7ab710ae2d23a2ff796930a/"
