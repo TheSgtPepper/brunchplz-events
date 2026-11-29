@@ -1,5 +1,5 @@
 {
- "generated": 1795974034,
+ "generated": 1795996676,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -124,8 +124,8 @@
    "start_iso": "2026-12-27T10:00:00-05:00",
    "label": "Sun Dec 27, 2026 10:00 AM",
    "from_price": 28.0,
-   "left": 28,
-   "badge": "28 left",
+   "left": 27,
+   "badge": "27 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2328669",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8759622/chk/a720f21186f9be66fb47b3b0e97a6466/"
@@ -316,7 +316,7 @@
    "start_iso": "2027-02-07T10:00:00-05:00",
    "label": "Sun Feb 7, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 47,
+   "left": 43,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471793",
