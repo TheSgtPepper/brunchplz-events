@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Pot to Plate · scroll demo (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>html,body{margin:0;background:#0b0806}</style>
+</head>
+<body>
+<!-- ===== BEGIN SCROLLBUILD SPAGHETTI BLOCK (self-contained; set data-base to the hosted folder when embedding) ===== -->
+<div id="sbs" data-base="" data-frames="161">
+<style>
+#sbs{--ink:#f6ede3;--muted:#c9b7a6;--accent:#e2a64a;color:var(--ink);font-family:Inter,system-ui,sans-serif;background:#0b0806;position:relative}
+#sbs *{box-sizing:border-box}
+#sbs h1,#sbs h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.02}
+#sbs .s-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 6vw;background:radial-gradient(60% 50% at 50% 60%,#2a140c 0%,#0b0806 70%)}
+#sbs .s-kicker{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin:0 0 18px}
+#sbs .s-hero h1{font-size:clamp(44px,9vw,120px);font-weight:800}
+#sbs .s-hero h1 em{color:var(--accent);font-style:italic;font-weight:600}
+#sbs .s-hero p{color:var(--muted);max-width:520px;font-size:clamp(15px,1.6vw,18px);margin:22px auto 0}
+#sbs .s-cue{margin-top:48px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+#sbs .s-cue i{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:sbscue 1.8s ease-in-out infinite}
+@keyframes sbscue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#sbs .s-track{position:relative;height:1000vh}
+#sbs .s-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;background:#0b0806}
+#sbs .s-film{position:absolute;right:4vw;top:50%;transform:translateY(-50%);width:min(88vh,56vw);aspect-ratio:1/1;will-change:transform,opacity}
+#sbs canvas{width:100%;height:100%;display:block;-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent),linear-gradient(to bottom,transparent,#000 9%,#000 91%,transparent);mask-composite:intersect}
+#sbs .s-load{position:absolute;left:50%;bottom:6%;transform:translateX(-50%);font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:rgba(246,237,227,.5);transition:opacity .4s}
+#sbs .s-callouts{position:absolute;left:6vw;top:50%;transform:translateY(-50%);width:min(34vw,420px);height:260px}
+#sbs .s-call{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+#sbs .s-num{font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:14px}
+#sbs .s-call h2{font-size:clamp(34px,4.4vw,62px);font-weight:800}
+#sbs .s-call p{color:var(--muted);font-size:clamp(15px,1.4vw,19px);margin:14px 0 0;max-width:360px;line-height:1.5}
+#sbs .s-dots{position:absolute;right:1.6vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:3}
+#sbs .s-dots b{width:8px;height:8px;border-radius:50%;background:rgba(246,237,227,.22);transition:background .3s,transform .3s}
+#sbs .s-dots b.on{background:var(--accent);transform:scale(1.35)}
+#sbs .s-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0);z-index:3}
+#sbs .s-final{position:absolute;inset:0;pointer-events:none}
+#sbs .s-plate{position:absolute;left:50%;top:50%;height:min(92vh,980px);aspect-ratio:3/4;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity}
+#sbs .s-plate img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%)}
+#sbs .s-head{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 6vw}
+#sbs .s-head h2{font-size:clamp(46px,8vw,118px);font-weight:800;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+#sbs .s-head h2 em{color:var(--accent);font-style:italic;font-weight:600}
+#sbs .s-head .w{display:inline-block;opacity:0}
+#sbs .s-sub{position:absolute;left:0;right:0;bottom:6vh;text-align:center;opacity:0;pointer-events:auto}
+#sbs .s-sub p{margin:0 0 16px;font-size:clamp(15px,1.5vw,19px);text-shadow:0 2px 16px #000}
+#sbs .s-btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--accent);color:#1a0d06;font-weight:600;text-decoration:none;letter-spacing:.04em}
+#sbs .s-badge{position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,237,227,.45)}
+#sbs .s-outro{min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:10vh 6vw;color:var(--muted)}
+#sbs .s-outro h2{color:var(--ink);font-size:clamp(28px,4vw,48px);margin-bottom:12px}
+@media (max-width:760px){
+  #sbs .s-kicker{letter-spacing:.18em;font-size:11px}
+  #sbs .s-film{left:50%;right:auto;top:38%;transform:translate(-50%,-50%);width:min(100vw,62vh)}
+  #sbs .s-callouts{left:6vw;right:6vw;top:auto;bottom:5vh;transform:none;width:auto;height:170px}
+  #sbs .s-call{justify-content:flex-end;text-align:center;align-items:center}
+  #sbs .s-call p{max-width:none;margin-top:8px}
+  #sbs .s-num{margin-bottom:8px}
+  #sbs .s-dots{right:auto;left:50%;top:18px;transform:translateX(-50%);flex-direction:row}
+  #sbs .s-plate{height:auto;width:118vw;top:56%}
+  #sbs .s-head{top:9vh}
+  #sbs .s-sub{bottom:5vh}
+  #sbs .s-badge{display:none}
+}
+</style>
+
+<section class="s-hero">
+  <p class="s-kicker">Bucci's Italian Scratch Kitchen</p>
+  <h1>From pot<br>to <em>plate.</em></h1>
+  <p>Scroll to cook a plate of spaghetti, start to finish.</p>
+  <div class="s-cue">Scroll<i></i></div>
+</section>
+
+<section class="s-track">
+  <div class="s-stage">
+    <div class="s-bar"></div>
+    <div class="s-film"><canvas aria-label="Spaghetti being cooked in a pasta basket and plated"></canvas><div class="s-load">Loading…</div></div>
+    <div class="s-callouts"></div>
+    <div class="s-dots"></div>
+    <div class="s-final">
+      <div class="s-plate"><img alt="A plate of spaghetti marinara with basil and parmesan" data-src="hero.webp"></div>
+      <div class="s-head"><h2><span class="w">Sauce</span> <span class="w">on</span> <span class="w"><em>top.</em></span></h2></div>
+      <div class="s-sub"><p>Spaghetti marinara, made from scratch at Bucci's.</p><a class="s-btn" href="#" onclick="return false">See the menu</a></div>
+    </div>
+    <div class="s-badge">Demo preview · generated footage</div>
+  </div>
+</section>
+
+<section class="s-outro"><div><h2>Pot to plate in one scroll.</h2><p>One pinned section, 161 frames, one reveal.</p></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var root=document.getElementById('sbs'); if(!root) return;
+  var BASE=root.getAttribute('data-base')||'';
+  var N=+root.getAttribute('data-frames')||161;
+  var BEATS=[ // [start frame, title, line]
+    [0,  'Into the basket','A portion of dry spaghetti drops in.'],
+    [16, 'Into the pot',   'Rolling boil. Lots of steam. No walking away.'],
+    [42, 'Lift and drain', 'Up, out and dripping.'],
+    [82, 'Onto the plate', 'One tip and it lands.'],
+    [122,'Marinara',       'Ladled on top, with basil and parmesan.']
+  ];
+  var calls=root.querySelector('.s-callouts'), dots=root.querySelector('.s-dots'), cs=[], ds=[];
+  BEATS.forEach(function(B,i){
+    var c=document.createElement('div'); c.className='s-call';
+    c.innerHTML='<div class="s-num">0'+(i+1)+' / 05</div><h2>'+B[1]+'</h2><p>'+B[2]+'</p>'; calls.appendChild(c); cs.push(c);
+    var b=document.createElement('b'); dots.appendChild(b); ds.push(b);
+  });
+  var fb=document.createElement('b'); dots.appendChild(fb); ds.push(fb);
+  var hero=root.querySelector('.s-plate img');
+
+  // ---- frames: progressive loading (coarse pass first, then fill) ----
+  var canvas=root.querySelector('canvas'), ctx=canvas.getContext('2d'), imgs=new Array(N), ready=new Array(N), cur=0, want=0;
+  function src(i){return BASE+'f/f'+String(i).padStart(3,'0')+'.webp'}
+  function load(i,cb){ if(imgs[i]) return; var im=new Image(); im.decoding='async'; imgs[i]=im;
+    im.onload=function(){ready[i]=true; if(cb)cb(); if(Math.abs(i-want)<8) draw(want);}; im.src=src(i); }
+  function nearest(i){ for(var d=0;d<N;d++){ if(ready[i-d]) return i-d; if(ready[i+d]) return i+d; } return -1; }
+  function size(){ var r=canvas.getBoundingClientRect(), dpr=Math.min(window.devicePixelRatio||1,2);
+    var w=Math.round(r.width*dpr); if(canvas.width!==w){canvas.width=w;canvas.height=w;} draw(want); }
+  function draw(i){ want=i; var k=nearest(i); if(k<0) return; cur=k; ctx.drawImage(imgs[k],0,0,canvas.width,canvas.height); }
+  load(0,function(){ size(); });
+  var queue=[]; [8,4,2,1].forEach(function(s){ for(var i=0;i<N;i+=s) if(queue.indexOf(i)<0) queue.push(i); }); queue.push(N-1);
+  var loaded=0, lt=root.querySelector('.s-load');
+  (function pump(){ var batch=6; while(batch-- && queue.length){ var i=queue.shift(); if(imgs[i]){continue} load(i,function(){ loaded++; if(loaded>N*0.25) lt.style.opacity=0; }); } if(queue.length) setTimeout(pump,60); })();
+  window.addEventListener('resize',size);
+  hero.src=BASE+hero.getAttribute('data-src');
+
+  if(!window.gsap||!window.ScrollTrigger){ return; }
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
+
+  var FR=8; // timeline seconds spent scrubbing frames
+  var play={f:0};
+  var tl=gsap.timeline({defaults:{ease:'none'}});
+  tl.to(play,{f:N-1,duration:FR,onUpdate:function(){ draw(Math.round(play.f)); }},0);
+  BEATS.forEach(function(B,i){
+    var t0=B[0]/(N-1)*FR, t1=(i+1<BEATS.length?BEATS[i+1][0]:N-1)/(N-1)*FR;
+    tl.fromTo(cs[i],{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:'power2.out'}, Math.max(0,t0+0.05));
+    tl.to(cs[i],{opacity:0,y:-30,duration:0.25,ease:'power2.in'}, t1-0.25);
+  });
+  var F=FR+0.2;
+  tl.to(root.querySelector('.s-film'),{scale:0.82,opacity:0,duration:0.6,ease:'power2.in'},F);
+  tl.fromTo(root.querySelector('.s-plate'),{opacity:0,scale:1.2},{opacity:1,scale:1,duration:0.8,ease:'power2.out'},F+0.3);
+  tl.fromTo(root.querySelectorAll('.s-head .w'),{opacity:0,y:40},{opacity:1,y:0,duration:0.35,stagger:0.12,ease:'power3.out'},F+0.6);
+  tl.fromTo(root.querySelector('.s-sub'),{opacity:0,y:20},{opacity:1,y:0,duration:0.35},F+1.0);
+  tl.to({},{duration:0.5});
+  var total=tl.duration(), bounds=BEATS.map(function(B){return B[0]/(N-1)*FR}).concat([F]);
+
+  ScrollTrigger.create({
+    trigger:root.querySelector('.s-track'), start:'top top', end:'bottom bottom',
+    animation:tl, scrub:0.5, invalidateOnRefresh:true,
+    onUpdate:function(self){
+      gsap.set(root.querySelector('.s-bar'),{scaleX:self.progress});
+      var t=self.progress*total, idx=0; bounds.forEach(function(b,k){ if(t>=b-0.01) idx=k; });
+      ds.forEach(function(b,k){b.classList.toggle('on',k===idx)});
+    }
+  });
+  window.addEventListener('load',function(){ScrollTrigger.refresh(); size();});
+})();
+</script>
+</div>
+<!-- ===== END SCROLLBUILD SPAGHETTI BLOCK ===== -->
+</body>
+</html>
