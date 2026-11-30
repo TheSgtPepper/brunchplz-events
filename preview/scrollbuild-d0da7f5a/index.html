@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Layer by Layer · scroll demo (preview)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,600&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;background:#0d0907}
+</style>
+</head>
+<body>
+<!-- ===== BEGIN SCROLLBUILD BLOCK (self-contained; set data-base to the hosted img folder when embedding) ===== -->
+<div id="sb" data-base="img/">
+<style>
+#sb{--ink:#f6ede3;--muted:#c9b7a6;--accent:#e2a64a;--red:#b8321f;color:var(--ink);font-family:Inter,system-ui,sans-serif;background:#0d0907;position:relative}
+#sb *{box-sizing:border-box}
+#sb .sb-hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:8vh 6vw;background:radial-gradient(60% 50% at 50% 60%,#2a140c 0%,#0d0907 70%)}
+#sb .sb-kicker{letter-spacing:.32em;text-transform:uppercase;font-size:12px;color:var(--accent);margin:0 0 18px}
+#sb h1,#sb h2{font-family:"Playfair Display",Georgia,serif;margin:0;line-height:1.02}
+#sb .sb-hero h1{font-size:clamp(44px,9vw,120px);font-weight:800}
+#sb .sb-hero h1 em{color:var(--accent);font-style:italic;font-weight:600}
+#sb .sb-hero p{color:var(--muted);max-width:520px;font-size:clamp(15px,1.6vw,18px);margin:22px auto 0}
+#sb .sb-cue{margin-top:48px;font-size:12px;letter-spacing:.25em;text-transform:uppercase;color:var(--muted);display:flex;flex-direction:column;align-items:center;gap:10px}
+#sb .sb-cue i{width:1px;height:46px;background:linear-gradient(var(--accent),transparent);animation:sbcue 1.8s ease-in-out infinite}
+@keyframes sbcue{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#sb .sb-track{position:relative;height:900vh}
+#sb .sb-stage{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#sb .sb-glow{position:absolute;inset:-20%;background:radial-gradient(40% 38% at 60% 55%,var(--g,#3a1a0e) 0%,transparent 70%);opacity:.9;will-change:background}
+#sb .sb-stack{position:absolute;left:62%;top:54%;width:min(46vw,600px);aspect-ratio:1/1;transform:translate(-50%,-50%)}
+#sb .sb-shadow{position:absolute;left:50%;top:78%;width:92%;height:16%;transform:translate(-50%,-50%);background:radial-gradient(closest-side,rgba(0,0,0,.75),transparent);filter:blur(6px);opacity:0}
+#sb .sb-layer{position:absolute;left:50%;top:50%;width:100%;will-change:transform,opacity;opacity:0;filter:drop-shadow(0 18px 22px rgba(0,0,0,.55))}
+#sb .sb-layer img{display:block;width:100%;height:auto;user-select:none;-webkit-user-drag:none}
+#sb .sb-callouts{position:absolute;left:7vw;top:50%;transform:translateY(-50%);width:min(34vw,420px);height:260px}
+#sb .sb-call{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;opacity:0}
+#sb .sb-num{font-size:13px;letter-spacing:.3em;color:var(--accent);margin-bottom:14px}
+#sb .sb-call h2{font-size:clamp(34px,4.6vw,64px);font-weight:800}
+#sb .sb-call p{color:var(--muted);font-size:clamp(15px,1.4vw,19px);margin:14px 0 0;max-width:360px;line-height:1.5}
+#sb .sb-dots{position:absolute;right:3vw;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px}
+#sb .sb-dots b{width:8px;height:8px;border-radius:50%;background:rgba(246,237,227,.22);transition:background .3s,transform .3s}
+#sb .sb-dots b.on{background:var(--accent);transform:scale(1.35)}
+#sb .sb-final{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#sb .sb-slice{position:absolute;left:50%;top:50%;height:min(92vh,980px);aspect-ratio:3/4;transform:translate(-50%,-50%);opacity:0;will-change:transform,opacity}
+#sb .sb-slice img{width:100%;height:100%;object-fit:cover;display:block;-webkit-mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%);mask-image:radial-gradient(closest-side at 50% 55%,#000 62%,transparent 100%)}
+#sb .sb-head{position:absolute;left:0;right:0;top:7vh;text-align:center;padding:0 6vw}
+#sb .sb-head h2{font-size:clamp(46px,8vw,118px);font-weight:800;text-shadow:0 6px 40px rgba(0,0,0,.7)}
+#sb .sb-head h2 em{color:var(--accent);font-style:italic;font-weight:600}
+#sb .sb-head .w{display:inline-block;opacity:0}
+#sb .sb-sub{position:absolute;left:0;right:0;bottom:6vh;text-align:center;opacity:0;pointer-events:auto}
+#sb .sb-sub p{margin:0 0 16px;color:var(--ink);font-size:clamp(15px,1.5vw,19px);text-shadow:0 2px 16px #000}
+#sb .sb-btn{display:inline-block;padding:14px 28px;border-radius:999px;background:var(--accent);color:#1a0d06;font-weight:600;text-decoration:none;letter-spacing:.04em}
+#sb .sb-bar{position:absolute;left:0;top:0;height:3px;width:100%;background:var(--accent);transform-origin:left;transform:scaleX(0)}
+#sb .sb-badge{position:absolute;left:16px;bottom:14px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:rgba(246,237,227,.45)}
+#sb .sb-outro{min-height:60vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:10vh 6vw;color:var(--muted)}
+#sb .sb-outro h2{color:var(--ink);font-size:clamp(28px,4vw,48px);margin-bottom:12px}
+@media (max-width:760px){
+  #sb .sb-stack{left:50%;top:40%;width:min(84vw,460px)}
+  #sb .sb-callouts{left:6vw;right:6vw;top:auto;bottom:5vh;transform:none;width:auto;height:170px}
+  #sb .sb-call{justify-content:flex-end;text-align:center;align-items:center}
+  #sb .sb-call p{max-width:none;margin-top:8px}
+  #sb .sb-num{margin-bottom:8px}
+  #sb .sb-dots{right:auto;left:50%;top:18px;transform:translateX(-50%);flex-direction:row}
+  #sb .sb-slice{height:auto;width:118vw;top:56%}
+  #sb .sb-head{top:9vh}
+  #sb .sb-sub{bottom:5vh}
+  #sb .sb-badge{display:none}
+  #sb .sb-kicker{letter-spacing:.18em;font-size:11px}
+}
+</style>
+
+<section class="sb-hero">
+  <p class="sb-kicker">Bucci's Italian Scratch Kitchen</p>
+  <h1>Built <em>layer</em><br>by layer.</h1>
+  <p>Scroll to put a lasagna together, one layer at a time.</p>
+  <div class="sb-cue">Scroll<i></i></div>
+</section>
+
+<section class="sb-track">
+  <div class="sb-stage">
+    <div class="sb-glow"></div>
+    <div class="sb-bar"></div>
+    <div class="sb-stack"><div class="sb-shadow"></div></div>
+    <div class="sb-callouts"></div>
+    <div class="sb-dots"></div>
+    <div class="sb-final">
+      <div class="sb-slice"><img alt="A slice of baked lasagna with visible layers" data-src="l6_slice.webp"></div>
+      <div class="sb-head"><h2><span class="w">Layer</span> <span class="w">by</span> <span class="w"><em>layer.</em></span></h2></div>
+      <div class="sb-sub"><p>Lasagna, made from scratch at Bucci's.</p><a class="sb-btn" href="#" onclick="return false">See the menu</a></div>
+    </div>
+    <div class="sb-badge">Demo preview · generated images</div>
+  </div>
+</section>
+
+<section class="sb-outro"><div><h2>That's the whole trick.</h2><p>One pinned section, six layers, one reveal.</p></div></section>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script>
+(function(){
+  var root=document.getElementById('sb'); if(!root) return;
+  var BASE=root.getAttribute('data-base')||'img/';
+  var LAYERS=[
+    {img:'l1_pasta.webp',   t:'Pasta',        p:'The foundation. A sheet of fresh pasta.',        g:'#3b2412'},
+    {img:'l2_ricotta.webp', t:'Ricotta',      p:'Creamy, seasoned, flecked with parsley.',        g:'#3a2a20'},
+    {img:'l3_sauce.webp',   t:'Meat sauce',   p:'Slow-simmered ragù. The good stuff.',            g:'#4a140b'},
+    {img:'l1_pasta.webp',   t:'More pasta',   p:'Because one layer was never going to be enough.',g:'#3b2412'},
+    {img:'l4_mozz.webp',    t:'Mozzarella',   p:'A generous blanket of it.',                      g:'#383026'},
+    {img:'l5_top.webp',     t:'Into the oven',p:'Bubbling, golden, finished with fresh basil.',   g:'#4d2209'}
+  ];
+  var stack=root.querySelector('.sb-stack'), calls=root.querySelector('.sb-callouts'), dots=root.querySelector('.sb-dots');
+  var els=[], cs=[], ds=[];
+  LAYERS.forEach(function(L,i){
+    var d=document.createElement('div'); d.className='sb-layer'; d.style.zIndex=10+i;
+    var im=new Image(); im.alt=L.t; im.decoding='async'; im.src=BASE+L.img; d.appendChild(im); stack.appendChild(d); els.push(d);
+    var c=document.createElement('div'); c.className='sb-call';
+    c.innerHTML='<div class="sb-num">0'+(i+1)+' / 06</div><h2>'+L.t+'</h2><p>'+L.p+'</p>'; calls.appendChild(c); cs.push(c);
+    var b=document.createElement('b'); dots.appendChild(b); ds.push(b);
+  });
+  var fb=document.createElement('b'); dots.appendChild(fb); ds.push(fb);
+  var sl=root.querySelector('.sb-slice img'); sl.src=BASE+sl.getAttribute('data-src');
+
+  if(!window.gsap||!window.ScrollTrigger){ // fallback: show the finished dish
+    root.querySelector('.sb-slice').style.opacity=1; root.querySelector('.sb-sub').style.opacity=1;
+    root.querySelectorAll('.sb-head .w').forEach(function(w){w.style.opacity=1}); return;
+  }
+  gsap.registerPlugin(ScrollTrigger);
+  ScrollTrigger.config({ignoreMobileResize:true});
+
+  // final resting offset for each layer (stack builds upward)
+  function restY(i){ return (stack.offsetWidth*0.13) - i*stack.offsetWidth*0.052; }
+  var tilt=[-14,10,-8,12,-10,6];
+
+  gsap.set(els,{xPercent:-50,yPercent:-50});
+  var tl=gsap.timeline({defaults:{ease:'none'}});
+  LAYERS.forEach(function(L,i){
+    var at=i*1;
+    tl.fromTo(els[i],
+      {y:function(){return -window.innerHeight*0.95}, x:function(){return (i%2?1:-1)*stack.offsetWidth*0.18}, rotation:tilt[i], scale:1.22, opacity:0},
+      {y:function(){return restY(i)}, x:0, rotation:0, scale:1, opacity:1, duration:0.75, ease:'power3.out', immediateRender:false}, at);
+    // tiny settle bounce on landing: squash the stack below
+    if(i>0) tl.to(els.slice(0,i),{y:function(k){return restY(k)+stack.offsetWidth*0.012}, duration:0.08, ease:'power1.out'}, at+0.68)
+              .to(els.slice(0,i),{y:function(k){return restY(k)}, duration:0.14, ease:'power2.out'}, at+0.76);
+    tl.to(root.querySelector('.sb-glow'),{'--g':L.g, duration:0.5}, at);
+    tl.fromTo(cs[i],{opacity:0,y:30},{opacity:1,y:0,duration:0.3,ease:'power2.out'}, at+0.15);
+    tl.to(cs[i],{opacity:0,y:-30,duration:0.25,ease:'power2.in'}, at+0.85);
+  });
+  tl.to(root.querySelector('.sb-shadow'),{opacity:1,duration:0.6}, 0.4);
+  // hold the finished stack, give it a slow turn, then reveal the slice
+  var F=6.1;
+  tl.to(stack,{rotation:-3,scale:1.04,duration:0.5,ease:'sine.inOut'}, F-0.2);
+  tl.to(stack,{scale:0.7,opacity:0,y:-60,duration:0.6,ease:'power2.in'}, F+0.35);
+  tl.fromTo(root.querySelector('.sb-slice'),{opacity:0,scale:1.25},{opacity:1,scale:1,duration:0.8,ease:'power2.out'}, F+0.6);
+  tl.fromTo(root.querySelectorAll('.sb-head .w'),{opacity:0,y:40},{opacity:1,y:0,duration:0.35,stagger:0.12,ease:'power3.out'}, F+0.9);
+  tl.fromTo(root.querySelector('.sb-sub'),{opacity:0,y:20},{opacity:1,y:0,duration:0.35}, F+1.3);
+  tl.to(root.querySelector('.sb-glow'),{'--g':'#5a260c',duration:0.6}, F+0.6);
+  tl.to({}, {duration:0.5}); // hold at the end
+
+  var total=tl.duration();
+  ScrollTrigger.create({
+    trigger:root.querySelector('.sb-track'), start:'top top', end:'bottom bottom',
+    animation:tl, scrub:0.6, invalidateOnRefresh:true,
+    onUpdate:function(self){
+      gsap.set(root.querySelector('.sb-bar'),{scaleX:self.progress});
+      var t=self.progress*total, idx=Math.min(6,Math.floor(t+0.15));
+      ds.forEach(function(b,k){b.classList.toggle('on',k===idx)});
+    }
+  });
+  // refresh once images have sizes
+  window.addEventListener('load',function(){ScrollTrigger.refresh()});
+})();
+</script>
+</div>
+<!-- ===== END SCROLLBUILD BLOCK ===== -->
+</body>
+</html>
