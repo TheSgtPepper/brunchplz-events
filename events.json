@@ -1,5 +1,5 @@
 {
- "generated": 1796121679,
+ "generated": 1796201213,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -108,8 +108,8 @@
    "start_iso": "2026-12-21T10:00:00-05:00",
    "label": "Mon Dec 21, 2026 10:00 AM",
    "from_price": 28.0,
-   "left": 25,
-   "badge": "25 left",
+   "left": 14,
+   "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2328668",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8759621/chk/1c82fb014aee498a7db9e6354818fdd4/"
@@ -531,22 +531,6 @@
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9441717/chk/8cb068dd09dd0782094d4b0094e50c1d/"
   },
   {
-   "id": "ev_9441718",
-   "name": "BRUNCH, PLEASE!",
-   "theme": "",
-   "date": "2027-03-28",
-   "day": "Sun",
-   "time": "10AM",
-   "start_iso": "2027-03-28T10:00:00-04:00",
-   "label": "Sun Mar 28, 2027 10:00 AM",
-   "from_price": 28.0,
-   "left": 47,
-   "badge": "On sale",
-   "sold_out": false,
-   "url": "https://tickets.brunchplz.com/events/brickyardonmain/2522450",
-   "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9441718/chk/9c48e73b756a12c4a3d454a94095d4c2/"
-  },
-  {
    "id": "ev_9577881",
    "name": "BRUNCH, PLEASE! Mid Ohio Cheer Fundraiser",
    "theme": "Mid Ohio Cheer Fundraiser",
@@ -572,7 +556,7 @@
    "start_iso": "2027-05-01T10:00:00-04:00",
    "label": "Sat May 1, 2027 10:00 AM",
    "from_price": 43.0,
-   "left": 45,
+   "left": 44,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2510978",
