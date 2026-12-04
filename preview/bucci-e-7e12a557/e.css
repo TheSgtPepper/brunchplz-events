@@ -157,7 +157,7 @@ html.static img.rv{clip-path:none;transform:none;transition:none}
 .ml.sm{font-family:'Oswald',sans-serif;font-weight:600;font-size:clamp(13px,1.2vw,17px);letter-spacing:.14em;line-height:2}
 @keyframes mqy{to{transform:translate3d(0,-50%,0)}}
 /* when a card has a real dish photo: image fills the tile, price becomes a corner badge, name still rolls on hover */
-.dcard.has-pic .di{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;transition:transform 1.25s cubic-bezier(.19,1,.22,1)}
+.dcard.has-pic .di{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 68%;z-index:0;transition:transform 1.25s cubic-bezier(.19,1,.22,1)}
 .dcard.has-pic .dm{position:absolute;right:10px;bottom:10px;width:auto;aspect-ratio:auto;padding:.28em .5em .22em;border-radius:999px;font-size:clamp(18px,1.7vw,26px);line-height:1;box-shadow:0 6px 18px rgba(0,0,0,.18)}
 .dcard.has-pic .mq{background:rgba(0,0,0,.28);color:#fff;z-index:3}
 @media(hover:hover) and (pointer:fine){
