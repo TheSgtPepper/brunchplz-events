@@ -9,9 +9,9 @@
   var clamp=function(x){return x<0?0:x>1?1:x},lerp=function(a,b,t){return a+(b-a)*t},ease=function(t){return t*t*(3-2*t)};
   var vw,H,mob,TB,TC,LA,H0,S1,S2,BW=171/447;
   function geo(){
-    vw=innerWidth;H=innerHeight;mob=vw<=760;
+    vw=document.documentElement.clientWidth||innerWidth;H=brand.clientHeight||innerHeight;mob=vw<=760;
     TB=mob?{w:150,h:112,lw:112}:{w:210,h:150,lw:150};
-    TC=mob?{w:62,h:84,bh:38}:{w:76,h:92,bh:44};
+    TC=mob?{w:60,h:72,bh:32}:{w:72,h:84,bh:40};
     LA=Math.min(vw*(mob?.8:.62),H*.62*1.68,980);H0=LA*515/865;
     logo.style.width=LA+'px';
     bm.style.height=TC.bh+'px';bm.style.width=(TC.bh*BW)+'px';
@@ -21,13 +21,14 @@
   }
   var target=0,cur=0,raf=0,lastLive=null,lastCompact=null;
   function render(c){
+    var hh=brand.clientHeight;if(hh&&hh!==H){H=hh}
     var p1=rm?1:clamp(c/S1),p2=rm?(c>60?1:0):clamp((c-S1)/S2);
     var e1=ease(p1),e2=ease(p2);
     var w=lerp(vw,TB.w,e1),h=lerp(H,TB.h,e1),lw=lerp(LA,TB.lw,e1);
     w=lerp(w,TC.w,e2);h=lerp(h,TC.h,e2);lw=lerp(lw,TB.lw*.4,e2);
     var x=(vw-w)/2;
     bg.style.clipPath='inset(0px '+x.toFixed(1)+'px '+(H-h).toFixed(1)+'px '+x.toFixed(1)+'px round 0 0 '+(e1*14).toFixed(1)+'px '+(e1*14).toFixed(1)+'px)';
-    var cy=h/2-11*e2;
+    var cy=h/2-10*e2;
     logo.style.transform='translate3d('+(vw/2-LA/2).toFixed(1)+'px,'+(cy-H0/2).toFixed(1)+'px,0) scale('+(lw/LA).toFixed(4)+')';
     logo.style.opacity=(1-clamp(p2/.5)).toFixed(3);
     var k=.75+.25*e2;
@@ -50,7 +51,7 @@
       var hb=document.querySelector('.hero-bg');if(hb){var yy=Math.max(0,y-S1);hb.style.transform='scale('+(1.1-Math.min(yy,700)/700*.1)+')'}
     }
   }
-  if(brand){geo();addEventListener('resize',function(){var ow=vw;vw=innerWidth;if(vw!==ow||Math.abs(innerHeight-H)>140){geo()}onScroll()});
+  if(brand){geo();addEventListener('resize',function(){var nw=document.documentElement.clientWidth||innerWidth;if(nw!==vw){geo()}else{render(cur)}onScroll()});
     cur=target=Math.max(0,scrollY);render(cur);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   if(hint)hint.addEventListener('click',function(){scrollTo({top:S1+10,behavior:rm?'auto':'smooth'})});
