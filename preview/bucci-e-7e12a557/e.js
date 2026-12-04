@@ -4,55 +4,47 @@
   if(rm)html.classList.add('static','rm');
   if(/[?&]menuopen/.test(Q))body.classList.add('menu-open');
   var isHome=body.classList.contains('home');
-  var brand=document.querySelector('.brand'),logo=document.querySelector('.brand-logo'),
-      bm=document.querySelector('.brand-b'),tab=document.querySelector('.tab'),lbl=tab&&tab.querySelector('.lbl');
-  var clamp=function(x){return x<0?0:x>1?1:x},lerp=function(a,b,t){return a+(b-a)*t},ease=function(t){return t*t*(3-2*t)};
-  var vw,mob,TB,TC,S2,BW=171/447;
-  function geo(){
-    vw=document.documentElement.clientWidth||innerWidth;mob=vw<=760;
-    TB=mob?{w:200,h:100,lw:168}:{w:260,h:124,lw:224};
-    TC=mob?{w:60,h:80,bh:32}:{w:72,h:92,bh:40};
-    if(bm){bm.style.height=TC.bh+'px';bm.style.width=(TC.bh*BW)+'px'}
-    S2=mob?160:220;
-    render(cur);
-  }
-  var target=0,cur=0,raf=0,lastCompact=null;
-  function render(c){
-    var p2=clamp(c/S2),e2=ease(p2);
-    var w=lerp(TB.w,TC.w,e2),h=lerp(TB.h,TC.h,e2),lw=lerp(TB.lw,TB.lw*.35,e2);
-    if(brand){brand.style.width=w+'px';brand.style.height=h+'px'}
-    if(tab){tab.style.width=w+'px';tab.style.height=h+'px'}
-    if(logo){
-      logo.style.width=lw+'px';
-      logo.style.opacity=(1-clamp(p2/.55)).toFixed(3);
+  var tab=document.getElementById('hmark');
+  var collapsed=tab&&tab.classList.contains('is-collapsed');
+  // header nav color follows whatever section sits under it (no solid bar)
+  var hdr=document.querySelector('.hdr'),lastTone=null,tickN=0;
+  function parse(c){var m=/rgba?\(([^)]+)\)/.exec(c);if(!m)return null;var p=m[1].split(',').map(parseFloat);return {r:p[0],g:p[1],b:p[2],a:p.length>3?p[3]:1}}
+  function bgAt(x,y){
+    var els=document.elementsFromPoint(x,y);
+    for(var i=0;i<els.length;i++){
+      var e=els[i];if(e.closest&&e.closest('.hdr,.hmark,.mockflag,.ovl,.bbar'))continue;
+      for(var n=e;n&&n!==document.documentElement;n=n.parentElement){var c=parse(getComputedStyle(n).backgroundColor);if(c&&c.a>.5)return c}
     }
-    if(bm){
-      var k=.75+.25*e2;
-      bm.style.transform='translate(-50%,'+(-62-8*e2)+'%) scale('+k.toFixed(3)+')';
-      bm.style.opacity=clamp((p2-.45)/.45).toFixed(3);
-    }
-    var compact=p2>.92;
-    if(compact!==lastCompact){if(tab)tab.classList.toggle('compact',compact);lastCompact=compact}
+    var c2=parse(getComputedStyle(body).backgroundColor);return c2||{r:246,g:240,b:230,a:1}
   }
-  function tick(){cur+=(target-cur)*.22;if(Math.abs(target-cur)<.4)cur=target;render(cur);raf=cur!==target?requestAnimationFrame(tick):0}
+  function lum(c){return (.2126*c.r+.7152*c.g+.0722*c.b)/255}
+  function tone(){
+    if(!hdr)return;
+    var vw=document.documentElement.clientWidth;
+    var l=lum(bgAt(Math.round(vw*.1),30)),r=lum(bgAt(Math.round(vw*.9),30));
+    var dark=((l+r)/2)<.5;
+    if(dark===lastTone)return;lastTone=dark;
+    var cs=hdr.style;
+    if(dark){cs.setProperty('--navc','#f6f0e6');cs.setProperty('--navb','#141210')}
+    else{cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')}
+  }
   function onScroll(){
-    var y=Math.max(0,window.scrollY);target=y;
-    if(rm){cur=y;render(y)}else if(!raf)raf=requestAnimationFrame(tick);
-    var hero=document.querySelector('.hero');
-    var heroH=hero?hero.clientHeight:innerHeight;
-    var thr=isHome?heroH*.72:160;
-    body.classList.toggle('hdr-solid',y>thr);
+    var y=Math.max(0,window.scrollY);
+    if(tab){
+      if(!collapsed&&y>80){collapsed=true;tab.classList.add('is-collapsed')}
+      else if(collapsed&&y<=30){collapsed=false;tab.classList.remove('is-collapsed')}
+      if(tab.classList.contains('no-anim')){requestAnimationFrame(function(){requestAnimationFrame(function(){tab.classList.remove('no-anim')})})}
+    }
     if(!rm){
       document.querySelectorAll('[data-par]').forEach(function(el){var r=el.getBoundingClientRect();el.style.transform='translate3d(0,'+(r.top*parseFloat(el.dataset.par))+'px,0)'});
       var hb=document.querySelector('.hero-bg');if(hb){hb.style.transform='translateY('+Math.min(y,500)*0.08+'px)'}
     }
+    if(!tickN){tickN=requestAnimationFrame(function(){tickN=0;tone()})}
   }
-  if(brand){geo();addEventListener('resize',function(){var nw=document.documentElement.clientWidth||innerWidth;if(nw!==vw){geo()}else{render(cur)}onScroll()});
-    cur=target=Math.max(0,scrollY);render(cur);}
-  addEventListener('scroll',onScroll,{passive:true});onScroll();
-
+  addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){lastTone=null;onScroll()});
+  onScroll();tone();setTimeout(function(){lastTone=null;tone()},700);
   // menu button
-  function setMenu(o){body.classList.toggle('menu-open',o);if(lbl)lbl.textContent=o?'Close':'Menu';tab.setAttribute('aria-expanded',o);tab.setAttribute('aria-label',o?'Close menu':'Open menu')}
+  function setMenu(o){body.classList.toggle('menu-open',o);tab.setAttribute('aria-expanded',o);tab.setAttribute('aria-label',"Bucci’s Italian Scratch Kitchen. "+(o?'Close menu':'Open menu'))}
   if(tab){tab.addEventListener('click',function(){setMenu(!body.classList.contains('menu-open'))});if(body.classList.contains('menu-open'))setMenu(true)}
   document.querySelectorAll('.ovl a').forEach(function(a){a.addEventListener('click',function(){setMenu(false)})});
   addEventListener('keydown',function(e){if(e.key==='Escape')setMenu(false)});
@@ -111,7 +103,7 @@
   // stacked panels: each .stk sticks (bottom-aligned if taller than the screen) and the next slides over it
   var stk=[].slice.call(document.querySelectorAll('.stk'));
   function setStk(){
-    if(!stk.length)return;var vh=(brand&&brand.clientHeight)||innerHeight;
+    if(!stk.length)return;var vh=innerHeight;
     stk.forEach(function(el){el.style.top=Math.min(0,vh-el.offsetHeight)+'px'});
   }
   if(stk.length&&!rm){

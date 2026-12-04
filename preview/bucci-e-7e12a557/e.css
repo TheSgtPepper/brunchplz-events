@@ -12,15 +12,12 @@ a{color:inherit;text-decoration:none}
 .hdr nav a{position:relative}
 .hdr nav a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
 .hdr nav a:hover:after,.hdr nav a.on:after{transform:scaleX(1)}
-.hdr nav a.res{background:var(--red);color:var(--cream);padding:6px 12px;margin-top:-6px}
+.hdr nav a.res{background:var(--navc,var(--cream));color:var(--navb,var(--red));padding:6px 12px;margin-top:-6px;transition:background-color .3s,color .3s}
 .hdr nav a.res:after{display:none}
-body.hdr-solid .hdr{background:var(--cream);box-shadow:0 1px 0 rgba(179,32,42,.18);--navc:var(--red)}
-.hdr{transition:background-color .25s,box-shadow .25s}
-body.hdr-solid .hdr nav a.res{background:var(--red);color:var(--cream)}
-body.menu-open .hdr{background:transparent;box-shadow:none}
+.hdr nav a{transition:color .3s}
 body.menu-open .hdr nav{visibility:hidden}
 /* overlay menu */
-.ovl{position:fixed;inset:0;z-index:55;background:var(--red);color:var(--cream);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.8,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.ovl{position:fixed;inset:0;z-index:55;background:var(--red);color:var(--cream);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.8,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:150px;box-sizing:border-box}
 body.menu-open .ovl{clip-path:inset(0 0 0 0)}
 .ovl a.big{font-family:'Anton';font-size:clamp(38px,min(6.4vw,8vh),96px);line-height:1.02;text-transform:uppercase;transform:translateY(40px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,color .2s}
 .ovl a.big:hover{color:var(--yellow)}
@@ -82,24 +79,51 @@ html.static .seal svg{animation:none}
 .foot{padding:80px 18px 40px}.foot .addr{font-size:16px}.foot .fnav{gap:18px;font-size:14px}
 }
 
-/* ---------- brand: hanging laurel tab -> clean B (scroll-linked). No full-screen intro. ---------- */
-.brand{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:60;pointer-events:none;overflow:hidden;width:260px;height:124px}
-.brand-bg{position:absolute;inset:0;background:#000;border-radius:0 0 14px 14px}
-body.menu-open .brand-bg{background:#000}
-.brand-logo,.brand-b{position:absolute;left:50%;top:50%;transform:translate(-50%,-54%);transform-origin:50% 50%;will-change:transform,opacity}
-.brand-logo{width:224px}
-.brand-b{width:15px;height:40px;opacity:0;transform:translate(-50%,-62%)}
-.brand-logo img,.brand-b img{display:block;width:100%;height:auto}
-.tab{position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:62;width:260px;height:124px;background:none;border:0;cursor:pointer;pointer-events:auto;-webkit-tap-highlight-color:transparent}
-.tab .lbl{font-family:'Oswald',sans-serif;position:absolute;left:0;right:0;bottom:9px;text-align:center;font-size:10px;letter-spacing:.2em;color:var(--cream);font-weight:600;opacity:0;transition:opacity .25s;white-space:nowrap;text-transform:uppercase;pointer-events:none}
-.tab.compact .lbl{opacity:1}
-.tab:focus-visible{outline:3px solid var(--yellow);outline-offset:-6px}
-body.menu-open{overflow:hidden}
-html.rm .brand-logo,html.rm .brand-b{transition:none}
+/* ---------- logo: floating mark (double lines + flanking words). Letters fly out on scroll, B slides to center. ---------- */
+.hmark{--W:376px;--H:158px;--cW:76px;--cH:102px;--LG:230px;--ease:cubic-bezier(.19,1,.22,1);
+ position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:62;width:var(--W);height:var(--H);padding:0;border:0;background:#000;border-radius:0 0 16px 16px;overflow:hidden;cursor:pointer;color:#f7d270;-webkit-tap-highlight-color:transparent;
+ transition:width .65s var(--ease),height .65s var(--ease),border-radius .65s var(--ease)}
+.hmark.is-collapsed{width:var(--cW);height:var(--cH);transition:width .6s var(--ease) .45s,height .6s var(--ease) .45s}
+.hm-lines{position:absolute;left:50%;top:18px;width:var(--lw,86px);margin-left:calc(var(--lw,86px)/-2);display:flex;flex-direction:column;gap:8px;transition:transform .75s var(--ease);transform-origin:center}
+.hm-lines i{display:block;height:2px;background:#f7d270;transform-origin:center;transition:transform 1s var(--ease)}
+@media(hover:hover) and (pointer:fine){.hmark:hover .hm-lines{transform:scaleX(.8)}}
+.hmark:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.hmark:focus-visible .hm-lines{transform:scaleX(.8)}
+.hmark.is-collapsed .hm-lines{--lw:36px}
+body.menu-open .hm-lines i:first-child{transform:translate3d(0,5px,0) rotate(-8deg)}
+body.menu-open .hm-lines i:last-child{transform:translate3d(0,-5px,0) rotate(8deg)}
+.hmark:active .hm-lines{transform:scaleX(.65)}
+.lg{position:absolute;left:50%;top:42px;width:var(--LG);margin-left:calc(var(--LG)/-2);aspect-ratio:483/191;transform-origin:50% 0;transition:transform .6s var(--ease)}
+.hmark.is-collapsed .lg{transform:translate3d(0,-2px,0) scale(.535);transition:transform .6s var(--ease) .4s}
+.lg .g{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:transform,opacity;
+ transition:transform .75s var(--ease),opacity .45s ease}
+.hmark.is-collapsed .g{opacity:0;transition:transform .7s var(--ease),opacity .4s ease .12s}
+.hmark.is-collapsed .g.b{opacity:1;transform:translate3d(24%,0,0);transition:transform .75s var(--ease) .38s}
+.hmark.is-collapsed .g.ll{transform:translate3d(-60%,0,0)}
+.hmark.is-collapsed .g.lr{transform:translate3d(60%,0,0)}
+.hmark.is-collapsed .g.tag{transform:translate3d(0,120%,0)}
+.hmark.is-collapsed .g.u{transform:translate3d(0,140%,0) rotate(6deg);transition-delay:0s,.02s}
+.hmark.is-collapsed .g.c1{transform:translate3d(0,-140%,0) rotate(-8deg);transition-delay:0s,.06s}
+.hmark.is-collapsed .g.c2{transform:translate3d(0,140%,0) rotate(8deg);transition-delay:.04s,.1s}
+.hmark.is-collapsed .g.i{transform:translate3d(0,-140%,0) rotate(-6deg);transition-delay:.08s,.12s}
+.hmark.is-collapsed .g.ap{transform:translate3d(0,-140%,0) rotate(10deg);transition-delay:.1s,.14s}
+.hmark.is-collapsed .g.s{transform:translate3d(0,140%,0) rotate(-8deg);transition-delay:.12s,.16s}
+/* when expanding again, letters return a touch after the B slides back */
+.hmark:not(.is-collapsed) .g.b{transition:transform .7s var(--ease)}
+.hmark:not(.is-collapsed) .g:not(.b){transition:transform .8s var(--ease) .12s,opacity .5s ease .12s}
+.hm-side{position:absolute;top:72px;font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;line-height:1.25;letter-spacing:.16em;text-transform:uppercase;color:#f7d270;opacity:.92;transition:opacity .3s}
+.hm-side.l{left:16px;text-align:left}.hm-side.r{right:16px;text-align:right}
+.hmark.is-collapsed .hm-side{opacity:0;transition:opacity .25s}
+.hmark.no-anim,.hmark.no-anim *{transition:none!important}
+html.rm .hmark,html.rm .hmark *{transition:none!important}
+@media(prefers-reduced-motion:reduce){.hmark,.hmark *{transition:none!important}}
 @media(max-width:760px){
-.brand{width:200px;height:100px}
-.brand-logo{width:168px}
-.tab{width:200px;height:100px}
+.hmark{--W:300px;--H:136px;--cW:68px;--cH:96px;--LG:180px}
+.hm-lines{top:15px}
+.lg{top:38px}
+.hmark.is-collapsed .lg{transform:translate3d(0,-1px,0) scale(.56)}
+.hm-side{top:60px;font-size:8px;letter-spacing:.12em}
+.hm-side.l{left:12px}.hm-side.r{right:12px}
 }
 
 /* bottom bar (mobile) */
@@ -122,9 +146,9 @@ section[id]{scroll-margin-top:84px}
 @media(max-width:760px){section[id]{scroll-margin-top:72px}}
 
 /* draft badge sits in the empty left of the mobile header so it never covers text */
-@media(max-width:760px){.mockflag{top:28px;bottom:auto;left:10px;font-size:9px;padding:5px 7px;z-index:59}}
+@media(max-width:760px){.mockflag{top:auto;bottom:64px;left:10px;font-size:9px;padding:5px 7px;z-index:59}.hdr nav a.res{display:none}}
 
-/* logo tab and footer seal stay black; everything else keeps the red/cream/yellow/green palette */
+/* logo card and footer seal stay black; everything else keeps the red/cream/yellow/green palette */
 
 /* ===================== reference pass (donmolinico.es) ===================== */
 /* header: bigger labels, text-roll hover */
@@ -211,3 +235,6 @@ html.rm .tk{animation:none}
  .foot .fnav2>div:first-child{grid-row:2;justify-content:flex-start;flex-direction:column;gap:12px}
  .foot .fnav2>div:last-child{grid-row:2;justify-content:flex-start;align-items:flex-end;flex-direction:column;gap:12px}
 }
+body.menu-open .mockflag{display:none}
+.mhero{padding-top:185px!important;box-sizing:border-box}
+@media(max-width:760px){.mhero{padding-top:170px!important}}
