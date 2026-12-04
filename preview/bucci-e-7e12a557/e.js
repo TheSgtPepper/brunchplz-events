@@ -4,58 +4,53 @@
   if(rm)html.classList.add('static','rm');
   if(/[?&]menuopen/.test(Q))body.classList.add('menu-open');
   var isHome=body.classList.contains('home');
-  var brand=document.querySelector('.brand'),bg=document.querySelector('.brand-bg'),logo=document.querySelector('.brand-logo'),
-      bm=document.querySelector('.brand-b'),hint=document.querySelector('.brand-hint'),tab=document.querySelector('.tab'),lbl=tab&&tab.querySelector('.lbl');
+  var brand=document.querySelector('.brand'),logo=document.querySelector('.brand-logo'),
+      bm=document.querySelector('.brand-b'),tab=document.querySelector('.tab'),lbl=tab&&tab.querySelector('.lbl');
   var clamp=function(x){return x<0?0:x>1?1:x},lerp=function(a,b,t){return a+(b-a)*t},ease=function(t){return t*t*(3-2*t)};
-  var vw,H,mob,TB,TC,LA,H0,S1,S2,BW=171/447;
+  var vw,mob,TB,TC,S2,BW=171/447;
   function geo(){
-    vw=document.documentElement.clientWidth||innerWidth;H=brand.clientHeight||innerHeight;mob=vw<=760;
-    TB=mob?{w:150,h:112,lw:112}:{w:210,h:150,lw:150};
-    TC=mob?{w:60,h:72,bh:32}:{w:72,h:84,bh:40};
-    LA=Math.min(vw*(mob?.8:.62),H*.62*1.68,980);H0=LA*515/865;
-    logo.style.width=LA+'px';
-    bm.style.height=TC.bh+'px';bm.style.width=(TC.bh*BW)+'px';
-    S1=rm?0:Math.round(H*(mob?.5:.58));S2=rm?0:(mob?190:240);
-    html.style.setProperty('--s1',S1+'px');
+    vw=document.documentElement.clientWidth||innerWidth;mob=vw<=760;
+    TB=mob?{w:200,h:100,lw:168}:{w:260,h:124,lw:224};
+    TC=mob?{w:60,h:80,bh:32}:{w:72,h:92,bh:40};
+    if(bm){bm.style.height=TC.bh+'px';bm.style.width=(TC.bh*BW)+'px'}
+    S2=mob?160:220;
     render(cur);
   }
-  var target=0,cur=0,raf=0,lastLive=null,lastCompact=null;
+  var target=0,cur=0,raf=0,lastCompact=null;
   function render(c){
-    var hh=brand.clientHeight;if(hh&&hh!==H){H=hh}
-    var p1=rm?1:clamp(c/S1),p2=rm?(c>60?1:0):clamp((c-S1)/S2);
-    var e1=ease(p1),e2=ease(p2);
-    var w=lerp(vw,TB.w,e1),h=lerp(H,TB.h,e1),lw=lerp(LA,TB.lw,e1);
-    w=lerp(w,TC.w,e2);h=lerp(h,TC.h,e2);lw=lerp(lw,TB.lw*.4,e2);
-    var x=(vw-w)/2;
-    bg.style.clipPath='inset(0px '+x.toFixed(1)+'px '+(H-h).toFixed(1)+'px '+x.toFixed(1)+'px round 0 0 '+(e1*14).toFixed(1)+'px '+(e1*14).toFixed(1)+'px)';
-    var cy=h/2-10*e2;
-    logo.style.transform='translate3d('+(vw/2-LA/2).toFixed(1)+'px,'+(cy-H0/2).toFixed(1)+'px,0) scale('+(lw/LA).toFixed(4)+')';
-    logo.style.opacity=(1-clamp(p2/.5)).toFixed(3);
-    var k=.75+.25*e2;
-    bm.style.transform='translate3d('+(vw/2-TC.bh*BW/2).toFixed(1)+'px,'+(cy-TC.bh/2).toFixed(1)+'px,0) scale('+k.toFixed(3)+')';
-    bm.style.opacity=clamp((p2-.45)/.45).toFixed(3);
-    if(hint)hint.style.opacity=(1-clamp(p1*5)).toFixed(3);
-    tab.style.width=w+'px';tab.style.height=h+'px';
-    var live=p1>.96,compact=p2>.92;
-    if(live!==lastLive){tab.classList.toggle('live',live);tab.tabIndex=live?0:-1;lastLive=live}
-    if(compact!==lastCompact){tab.classList.toggle('compact',compact);lastCompact=compact}
+    var p2=clamp(c/S2),e2=ease(p2);
+    var w=lerp(TB.w,TC.w,e2),h=lerp(TB.h,TC.h,e2),lw=lerp(TB.lw,TB.lw*.35,e2);
+    if(brand){brand.style.width=w+'px';brand.style.height=h+'px'}
+    if(tab){tab.style.width=w+'px';tab.style.height=h+'px'}
+    if(logo){
+      logo.style.width=lw+'px';
+      logo.style.opacity=(1-clamp(p2/.55)).toFixed(3);
+    }
+    if(bm){
+      var k=.75+.25*e2;
+      bm.style.transform='translate(-50%,'+(-62-8*e2)+'%) scale('+k.toFixed(3)+')';
+      bm.style.opacity=clamp((p2-.45)/.45).toFixed(3);
+    }
+    var compact=p2>.92;
+    if(compact!==lastCompact){if(tab)tab.classList.toggle('compact',compact);lastCompact=compact}
   }
   function tick(){cur+=(target-cur)*.22;if(Math.abs(target-cur)<.4)cur=target;render(cur);raf=cur!==target?requestAnimationFrame(tick):0}
   function onScroll(){
     var y=Math.max(0,window.scrollY);target=y;
     if(rm){cur=y;render(y)}else if(!raf)raf=requestAnimationFrame(tick);
-    var thr=isHome?S1+H*.72:S1+160;
+    var hero=document.querySelector('.hero');
+    var heroH=hero?hero.clientHeight:innerHeight;
+    var thr=isHome?heroH*.72:160;
     body.classList.toggle('hdr-solid',y>thr);
     if(!rm){
       document.querySelectorAll('[data-par]').forEach(function(el){var r=el.getBoundingClientRect();el.style.transform='translate3d(0,'+(r.top*parseFloat(el.dataset.par))+'px,0)'});
-      var hb=document.querySelector('.hero-bg');if(hb){var yy=Math.max(0,y-S1);hb.style.transform='scale('+(1.1-Math.min(yy,700)/700*.1)+')'}
+      var hb=document.querySelector('.hero-bg');if(hb){hb.style.transform='translateY('+Math.min(y,500)*0.08+'px)'}
     }
   }
   if(brand){geo();addEventListener('resize',function(){var nw=document.documentElement.clientWidth||innerWidth;if(nw!==vw){geo()}else{render(cur)}onScroll()});
     cur=target=Math.max(0,scrollY);render(cur);}
   addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-  if(hint)hint.addEventListener('click',function(){scrollTo({top:S1+10,behavior:rm?'auto':'smooth'})});
   // menu button
   function setMenu(o){body.classList.toggle('menu-open',o);if(lbl)lbl.textContent=o?'Close':'Menu';tab.setAttribute('aria-expanded',o);tab.setAttribute('aria-label',o?'Close menu':'Open menu')}
   if(tab){tab.addEventListener('click',function(){setMenu(!body.classList.contains('menu-open'))});if(body.classList.contains('menu-open'))setMenu(true)}
@@ -91,7 +86,17 @@
     'Supreme':'img/dishes/supreme-pizza.webp',
     'Rigatoni':'img/dishes/rigatoni.webp',
     'Tuscan Salmon*':'img/dishes/tuscan-salmon.webp',
-    'Lasagna':'img/dishes/lasagna.webp'
+    'Lasagna':'img/dishes/lasagna.webp',
+    'Caesar Salad*':'img/dishes/caesar-salad.webp',
+    'Italian Wedding Soup':'img/dishes/italian-wedding-soup.webp',
+    'Side Salad':'img/dishes/side-salad.webp',
+    'Pepperoni':'img/dishes/pepperoni-pizza.webp',
+    'Cheese':'img/dishes/cheese-pizza.webp',
+    'Margherita':'img/dishes/margherita-pizza.webp',
+    'Fettuccine Alfredo':'img/dishes/fettuccine-alfredo.webp',
+    'Ravioli':'img/dishes/ravioli.webp',
+    'Spaghetti':'img/dishes/spaghetti.webp',
+    'Cheesy Bacon Ravioli':'img/dishes/cheesy-bacon-ravioli.webp'
   };
   window.DISH_IMG=DISH_IMG;
   window.dishCards=function(items,bg,cat){

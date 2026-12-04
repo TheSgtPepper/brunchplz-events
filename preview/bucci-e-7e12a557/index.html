@@ -2,13 +2,14 @@
 <meta name="robots" content="noindex,nofollow"><title>Bucci’s — Option E (draft mockup)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="e.css?v=202612040909"><style>
+<link rel="stylesheet" href="e.css?v=202612041310"><style>
 .sr{position:absolute;left:-9999px}
 /* 01 hero */
-.runway{height:calc(100vh + var(--s1,0px));height:calc(100svh + var(--s1,0px));min-height:calc(640px + var(--s1,0px));position:relative}
-.hero{position:sticky;top:0;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--cream);display:flex;align-items:center;justify-content:center}
-.hero-bg{position:absolute;inset:0;background:url(img/interior.jpg) center 70%/cover;transform:scale(1.1)}
-.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(120,16,26,.42),rgba(58,8,14,.68))}
+.runway{position:relative}
+.hero{position:relative;height:100vh;height:100svh;min-height:640px;overflow:hidden;color:var(--cream);display:flex;align-items:center;justify-content:center}
+.hero{background:#111}
+.hero-bg{position:absolute;inset:0;background:#111 url(img/hero-car501.webp?v=202612041310) center center / auto 100% no-repeat}
+.hero:before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(10,8,7,.12) 0%,rgba(10,8,7,.22) 48%,rgba(10,8,7,.58) 100%)}
 .hero-txt{position:relative;z-index:2;width:100%;padding:150px 4vw 40px;text-align:center}
 .hero h1{font-size:clamp(72px,min(15vw,25vh),240px);line-height:.85;color:var(--cream);text-shadow:0 6px 30px rgba(0,0,0,.28)}
 .hero .what{max-width:900px;margin:clamp(22px,2.6vw,38px) auto clamp(24px,2.6vw,36px);font-size:clamp(17px,1.9vw,28px);line-height:1.1;font-weight:500;text-transform:uppercase;letter-spacing:.02em}
@@ -70,6 +71,18 @@ html.rm .qstrip .dots{display:none}
 .proof .stat b{font-family:'Anton';font-weight:400;font-size:72px;line-height:.9;display:block}
 .proof .stat span{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
 .tiny{margin-top:14px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;opacity:.75}
+/* 02b chef */
+.chef{background:var(--red);color:var(--cream);--bg:var(--red);--fg:var(--cream)}
+.chef h2.big{font-size:clamp(48px,8.6vw,148px)}
+.chefgrid{max-width:1400px;margin:clamp(36px,5vw,72px) auto 0;display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(36px,5.5vw,88px);align-items:start;text-align:left}
+.chefphotos{position:relative;margin:0 8% 28px 0}
+.chef-port{margin:0}
+.chef-port img{width:100%;display:block;border-radius:2px;aspect-ratio:3/4;object-fit:cover;object-position:center 18%;max-height:min(78vh,820px)}
+.chef-pass{position:absolute;width:44%;max-width:230px;right:-8%;bottom:-6%;margin:0;transform:rotate(6.5deg);z-index:2}
+.chef-pass img{width:100%;max-width:100%;height:auto;display:block;aspect-ratio:4/5;object-fit:cover;object-position:left center;border:5px solid var(--cream);border-radius:6px;box-shadow:0 16px 36px rgba(0,0,0,.32)}
+.clead{font-size:clamp(22px,2.15vw,34px);line-height:1.15;font-weight:500;margin:0 0 22px;max-width:24ch}
+.cbio{font-size:clamp(16px,1.45vw,22px);line-height:1.4;font-weight:500;margin:0 0 16px;max-width:38ch}
+.cquote{font-family:'Anton',Impact,sans-serif;font-weight:400;font-size:clamp(32px,4.1vw,62px);line-height:.95;letter-spacing:.005em;margin:20px 0 0;max-width:14em}
 /* 03 history */
 .hist{background:var(--cream);color:var(--red)}
 .hist .cols{max-width:1180px;margin:56px auto 0;display:grid;grid-template-columns:1.1fr 1fr;gap:56px;align-items:center;text-align:left}
@@ -132,7 +145,7 @@ html.rm .qstrip .dots{display:none}
 .venue .th{width:96px;height:96px;border-radius:4px;object-fit:cover;display:grid;place-items:center;background:rgba(179,32,42,.1);border:2px dashed var(--red);font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-align:center;line-height:1.2;padding:6px}
 .venue h3{font-size:30px;margin-bottom:6px}.venue p{font-size:15px;line-height:1.35;font-weight:500}
 .venue a.l{font-weight:600;font-size:13px;letter-spacing:.1em;text-transform:uppercase;border-bottom:2px solid currentColor}
-@media(max-width:900px){.proof,.hist .cols,.pr .cols,.cards,.br .cols,.cat .cols,.visit .grid,.venues{grid-template-columns:minmax(0,1fr)}.dishes{grid-template-columns:minmax(0,1fr)}.br .ph img.b{right:6px;bottom:-22px}.pr .cols>div:first-child{order:2}}
+@media(max-width:900px){.proof,.hist .cols,.pr .cols,.cards,.br .cols,.cat .cols,.visit .grid,.venues,.chefgrid{grid-template-columns:minmax(0,1fr)}.dishes{grid-template-columns:minmax(0,1fr)}.br .ph img.b{right:6px;bottom:-22px}.pr .cols>div:first-child{order:2}}
 @media(max-width:760px){
 .topproof{padding:88px 16px 0}
 .bdg{gap:20px 22px}
@@ -142,7 +155,7 @@ html.rm .qstrip .dots{display:none}
 .qstrip{padding:32px 16px 40px;margin:0 -16px}
 .qstrip .stage{min-height:180px}
 .sec{padding:76px 16px}
-.runway{min-height:calc(600px + var(--s1,0px))}.hero{min-height:600px}
+.hero{min-height:600px}
 .hero-txt{padding:122px 16px 30px}
 .hero h1{font-size:min(20vw,10.5vh)}
 .hero .what{font-size:15px;margin:16px auto 20px}
@@ -152,6 +165,7 @@ html.rm .qstrip .dots{display:none}
 .tl li{grid-template-columns:84px 1fr}
 .cards h3{font-size:38px}
 .visit .box{padding:20px}.hrs li{font-size:16px}
+.chefgrid{margin-top:28px;gap:28px}.chefphotos{margin:0 0 28px;padding-bottom:0}.chef-port img{max-height:58vh;aspect-ratio:4/5;object-position:center 20%}.chef-pass{position:relative;width:58%;max-width:210px;right:auto;bottom:auto;margin:-22% 4px 8px auto;transform:rotate(5deg)}.clead{margin-bottom:18px}.cquote{font-size:clamp(28px,9vw,48px)}
 .venue{grid-template-columns:76px 1fr}.venue .th{width:76px;height:76px}
 }
 /* ===== reference pass ===== */
@@ -191,8 +205,8 @@ html.rm .qstrip .dots{display:none}
  <nav aria-label="Primary"><a class="dk" href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order online</a><a class="dk" href="#events">Events</a><a class="dk" href="#catering">Catering</a></nav>
  <nav aria-label="Visit"><a class="dk" href="#visit">Hours &amp; Location</a><a class="res" href="https://www.buccisitalian.com/reservations-1">Reserve</a></nav>
 </header>
-<div class="brand"><div class="brand-bg"></div><div class="brand-logo"><img class="rise" src="img/logo.png?v=202612040909" alt="Bucci’s Italian Scratch Kitchen"></div><div class="brand-b"><img src="img/b_mark.png?v=202612040909" alt=""></div><div class="brand-hint" role="button" tabindex="0">Scroll</div></div>
-<button class="tab" type="button" aria-label="Open menu" aria-expanded="false"><span class="lbl">Menu</span></button>
+<div class="brand" aria-hidden="true"><div class="brand-bg"></div><div class="brand-logo"><img src="img/logo-laurels.png?v=202612041310" alt=""></div><div class="brand-b"><img src="img/b_mark.png?v=202612041310" alt=""></div></div>
+<button class="tab live" type="button" aria-label="Open menu" aria-expanded="false"><span class="lbl">Menu</span></button>
 <div class="ovl" role="dialog" aria-label="Site menu">
  <a class="big" href="menu.html">The Menu</a>
  <a class="big" href="https://www.buccisitalian.com/reservations-1">Reserve</a>
@@ -207,7 +221,7 @@ html.rm .qstrip .dots{display:none}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
 <path id="cp" d="M125,125 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/></defs></svg>
 <main id="top">
-<div class="runway"><section class="hero" aria-label="Welcome"><div class="hero-bg" role="img" aria-label="Inside Bucci’s dining room, black and white with a red tint"></div>
+<div class="runway"><section class="hero" aria-label="Welcome"><div class="hero-bg" role="img" aria-label="Historic photo of CD&amp;M parlor car No. 501 outside the 1928 station that is now Bucci’s"></div>
  <div class="hero-txt"><div class="htitle"><span class="hl">Est.<br>2023</span><h1>Made from<br>Scratch</h1><span class="hr">Built<br>1928</span></div>
  <p class="what">Pastas, pizzas and chef-driven plates — all made in-house, inside a renovated 1928 trolley depot in Marion, Ohio.</p>
  <div class="ribrow"><a class="rib y" href="menu.html">View Menu</a><a class="rib c" href="https://www.buccisitalian.com/reservations-1">Reserve</a><a class="rib o" href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order Online</a></div></div></section></div>
@@ -216,19 +230,19 @@ html.rm .qstrip .dots{display:none}
  <div class="bdg">
   <div class="bdg-press">
    <p class="asl"><b>Home of BRUNCH, PLEASE!</b> As seen on</p>
-   <figure><img class="inv" src="img/press/abc.svg?v=202612040909" alt="ABC 6"></figure>
-   <figure><img src="img/press/fox.svg?v=202612040909" alt="FOX 28"></figure>
-   <figure><img src="img/press/614now.png?v=202612040909" alt="614 Magazine"></figure>
+   <figure><img class="inv" src="img/press/abc.svg?v=202612041310" alt="ABC 6"></figure>
+   <figure><img src="img/press/fox.svg?v=202612041310" alt="FOX 28"></figure>
+   <figure><img src="img/press/614now.png?v=202612041310" alt="614 Magazine"></figure>
   </div>
   <i class="sep" aria-hidden="true"></i>
   <div class="bdg-awards">
    <figure>
-    <img src="img/press/heritage-ohio.webp?v=202612040909" alt="Heritage Ohio">
+    <img src="img/press/heritage-ohio.webp?v=202612041310" alt="Heritage Ohio">
     <figcaption>2026 Main Street<br>Business of the Year</figcaption>
    </figure>
    <figure>
     <span class="cap co">U.S. Chamber of Commerce</span>
-    <img src="img/press/co-100.svg?v=202612040909" alt="U.S. Chamber of Commerce CO-100 honoree">
+    <img src="img/press/co-100.svg?v=202612041310" alt="U.S. Chamber of Commerce CO-100 honoree">
     <figcaption>America’s Top 100<br>Small Businesses</figcaption>
    </figure>
   </div>
@@ -248,13 +262,29 @@ html.rm .qstrip .dots{display:none}
 </section>
 
 <section class="sec pick stk" id="pull-up" aria-labelledby="pu">
- <div class="fan"><figure><img class="rv" src="img/dishes/lasagna.webp?v=202612040909" alt="A slice of Bucci’s lasagna"></figure><figure><img class="rv" src="img/dishes/tuscan-salmon.webp?v=202612040909" alt="Tuscan salmon over alfredo angel hair"></figure><figure><img class="rv" src="img/dishes/supreme-pizza.webp?v=202612040909" alt="A Supreme pizza from Bucci’s"></figure></div>
+ <div class="fan"><figure><img class="rv" src="img/dishes/lasagna.webp?v=202612041310" alt="A slice of Bucci’s lasagna"></figure><figure><img class="rv" src="img/dishes/tuscan-salmon.webp?v=202612041310" alt="Tuscan salmon over alfredo angel hair"></figure><figure><img class="rv" src="img/dishes/supreme-pizza.webp?v=202612041310" alt="A Supreme pizza from Bucci’s"></figure></div>
  <div class="trow"><small>Lunch<br>Tue–Fri</small><h2 class="big" id="pu">Pull up a chair.</h2><small>Dinner Tue–Sat<br>+ Carryout</small></div>
  <p class="lead">From freshly made pastas and signature pizzas to chef-driven specials, every dish is crafted with care and meant to be shared.</p>
  <div class="wnav" role="tablist" aria-label="Menu categories"><button type="button" role="tab" aria-selected="false" data-k="0">Starters</button><button type="button" role="tab" aria-selected="false" data-k="1">Pizza</button><button type="button" role="tab" aria-selected="false" data-k="2">Pasta</button><button type="button" role="tab" aria-selected="false" data-k="3">Entrées</button><button type="button" role="tab" aria-selected="false" data-k="4">Drinks</button></div>
  <h3 class="wcat anton" id="wc" aria-live="polite"></h3><p class="wblurb" id="wb"></p>
  <div class="dgrid snap clamp" id="wd"></div>
  <div class="pickcta"><a class="rib" href="menu.html">See the full menu</a><a class="more" id="wl" href="menu.html">See all</a><a class="more" href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order online</a></div>
+</section>
+
+<section class="sec chef stk" id="chef" aria-labelledby="cf">
+ <div class="trow"><small>Meet the<br>chef</small><h2 class="big" id="cf">Chef John Paul Iacobucci.</h2><small>Marion native<br>· Partner</small></div>
+ <div class="chefgrid">
+  <div class="chefphotos">
+   <figure class="chef-port"><img class="rv" src="img/chef.webp?v=202612041310" alt="Portrait of Chef John Paul Iacobucci" width="864" height="1152"></figure>
+   <figure class="chef-pass"><img class="rv" src="img/chef-pass.webp?v=202612041310" alt="Chef John Paul Iacobucci plating tiramisu at the pass" width="1224" height="1530"></figure>
+  </div>
+  <div class="chefcopy">
+   <p class="clead">The guy behind every recipe on the menu.</p>
+   <p class="cbio">John Paul grew up right here in Marion. He’s a longtime executive chef at one of Columbus’ most respected restaurants, and he teaches culinary arts at Columbus State. He built the Bucci’s menu from scratch.</p>
+   <p class="cbio">We spent a long time trying to get him to open a restaurant in Marion, but the timing never lined up. So we asked his blessing to name an Italian place “Bucci’s.” His answer:</p>
+   <blockquote class="cquote">“Well… I guess I need to be involved now.”</blockquote>
+  </div>
+ </div>
 </section>
 
 <section class="sec hist stk" id="history" aria-labelledby="hh">
@@ -323,15 +353,15 @@ html.rm .qstrip .dots{display:none}
  <h2 class="fbig">Made from scratch.<br>Made in Marion.</h2>
  <p class="addr">Bucci’s Italian Scratch Kitchen<br>320 W. Center Street · Marion, OH 43302 · <a href="tel:+17406610042">740-661-0042</a></p>
  <div class="fnav2"><div><a href="menu.html">Menu</a><a href="https://www.buccisitalian.com/reservations-1">Reserve</a><a href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order online</a></div>
-  <a class="fseal" href="#top" aria-label="Back to top"><svg viewBox="0 0 120 120" aria-hidden="true"><defs><path id="fcp" d="M60,60 m-47,0 a47,47 0 1,1 94,0 a47,47 0 1,1 -94,0"/></defs><text><textPath href="#fcp" textLength="288" lengthAdjust="spacing">Made from scratch · Marion, Ohio · </textPath></text></svg><span class="fb"><img src="img/b_mark.png?v=202612040909" alt=""></span></a>
+  <a class="fseal" href="#top" aria-label="Back to top"><img src="img/logo-laurels.png?v=202612041310" alt="Bucci’s Italian Scratch Kitchen"></a>
   <div><a href="index.html#catering">Catering</a><a href="https://www.buccisitalian.com/history">History</a><a href="https://www.google.com/maps/search/?api=1&query=320+W+Center+St+Marion+OH+43302">Directions</a></div></div>
  <p class="fl">Tue–Thu 11:30–9 · Fri 11:30–10 · Sat 4–10 · Closed Sun &amp; Mon</p>
  <p class="fine">Draft mockup · Option E · prices from the Nov 9, 2026 dinner menu and the Nov 2026 drink menu</p>
 </footer>
 <nav class="bbar" aria-label="Quick links"><a href="menu.html">Menu</a><a class="res" href="https://www.buccisitalian.com/reservations-1">Reserve</a><a href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order</a><a href="#events">Events</a></nav>
 <script>window.W=[{"n": "Starters", "bg": "#f5b314", "fg": "#b3202a", "b": "Crispy, shareable, and the right way to start the table.", "id": "starters", "d": [{"n": "Arancini", "p": "13", "t": "crispy fried mozzarella rice balls, vodka sauce, parmesan"}, {"n": "Calamari", "p": "16", "t": "fried with pickled peppers, house marinara, parmesan"}, {"n": "Spinach Artichoke Dip", "p": "12", "t": "breadcrumb top, served with flatbread"}, {"n": "Starter Sampler", "p": "24", "t": "half portions of fried mozzarella, spinach artichoke dip, arancini and bruschetta"}]}, {"n": "Pizza", "bg": "#f6f0e6", "fg": "#b3202a", "b": "Every pie is 12 inches. Hot honey +2, gluten-free crust +2.", "id": "pizza", "d": [{"n": "Margherita", "p": "16", "t": "tomatoes, basil, buffalo mozzarella, four cheese blend"}, {"n": "Meatball", "p": "18", "t": "ricotta, house marinara, four cheese blend"}, {"n": "Supreme", "p": "18", "t": "pepperoni, sausage, peppers, onion, olives, mushrooms"}, {"n": "Sausage", "p": "18", "t": "sausage, peppers, goat cheese, four cheese blend"}]}, {"n": "Pasta", "bg": "#ffd36b", "fg": "#8f1620", "b": "Made in-house. Add sausage, chicken, meatball, shrimp or salmon.", "id": "pasta", "d": [{"n": "Cheesy Bacon Ravioli", "p": "22", "t": "baked in creamy alfredo, roasted peppers, caramelized onions, crispy bacon"}, {"n": "Penne", "p": "17", "t": "vodka sauce, spinach, mushrooms"}, {"n": "Fettuccine Alfredo", "p": "16", "t": "garlic and parmesan cream sauce"}, {"n": "Spaghetti", "p": "15", "t": "house marinara \u00b7 add meat sauce +2"}]}, {"n": "Entr\u00e9es", "bg": "#1f5a3a", "fg": "#f6f0e6", "b": "Chef-driven plates. Can\u2019t pick? The Tour of Italy covers three classics.", "id": "entrees", "d": [{"n": "Short Rib on Tortellini", "p": "30", "t": "braised over cheese tortellini, spinach, sundried tomatoes, alfredo, blue cheese, demi-glace"}, {"n": "Cajun Shrimp Alfredo", "p": "28", "t": "blackened shrimp, fettuccine, broccoli, creamy cajun alfredo"}, {"n": "Tuscan Salmon*", "p": "25", "t": "alfredo angel hair, sun dried tomato, spinach"}, {"n": "Tour of Italy", "p": "26", "t": "chicken parmesan, lasagna and fettuccine alfredo on one plate"}]}, {"n": "Drinks", "bg": "#9ccdfb", "fg": "#b3202a", "b": "Signature cocktails, with zero-proof versions too.", "id": "drinks", "d": [{"n": "Cinnamon Smoked Old Fashioned", "p": "15", "t": "Woodford Reserve, orange, maple, cinnamon-bark smoke"}, {"n": "Banana Hammock Manhattan", "p": "14", "t": "bourbon, walnut, banana bread syrup"}, {"n": "Cold Snap Paloma", "p": "13", "t": "reposado tequila, grapefruit, Campari"}, {"n": "Fat Bottomed Pear Sour", "p": "12", "t": "spiced rum, pear"}]}];</script>
-<script>window.DISH_IMG={'Calamari':'img/dishes/calamari.webp?v=202612040909','Spinach Artichoke Dip':'img/dishes/spinach-artichoke-dip.webp?v=202612040909','Bruschetta':'img/dishes/bruschetta.webp?v=202612040909','Wedge Salad':'img/dishes/wedge-salad.webp?v=202612040909','Italian House Salad':'img/dishes/italian-house-salad.webp?v=202612040909','Penne':'img/dishes/penne.webp?v=202612040909','Supreme':'img/dishes/supreme-pizza.webp?v=202612040909','Rigatoni':'img/dishes/rigatoni.webp?v=202612040909','Tuscan Salmon*':'img/dishes/tuscan-salmon.webp?v=202612040909','Lasagna':'img/dishes/lasagna.webp?v=202612040909'}</script>
-<script src="e.js?v=202612040909"></script>
+<script>window.DISH_IMG={'Calamari':'img/dishes/calamari.webp?v=202612041310','Spinach Artichoke Dip':'img/dishes/spinach-artichoke-dip.webp?v=202612041310','Bruschetta':'img/dishes/bruschetta.webp?v=202612041310','Wedge Salad':'img/dishes/wedge-salad.webp?v=202612041310','Italian House Salad':'img/dishes/italian-house-salad.webp?v=202612041310','Penne':'img/dishes/penne.webp?v=202612041310','Supreme':'img/dishes/supreme-pizza.webp?v=202612041310','Rigatoni':'img/dishes/rigatoni.webp?v=202612041310','Tuscan Salmon*':'img/dishes/tuscan-salmon.webp?v=202612041310','Lasagna':'img/dishes/lasagna.webp?v=202612041310','Caesar Salad*':'img/dishes/caesar-salad.webp?v=202612041310','Italian Wedding Soup':'img/dishes/italian-wedding-soup.webp?v=202612041310','Side Salad':'img/dishes/side-salad.webp?v=202612041310','Pepperoni':'img/dishes/pepperoni-pizza.webp?v=202612041310','Cheese':'img/dishes/cheese-pizza.webp?v=202612041310','Margherita':'img/dishes/margherita-pizza.webp?v=202612041310','Fettuccine Alfredo':'img/dishes/fettuccine-alfredo.webp?v=202612041310','Ravioli':'img/dishes/ravioli.webp?v=202612041310','Spaghetti':'img/dishes/spaghetti.webp?v=202612041310','Cheesy Bacon Ravioli':'img/dishes/cheesy-bacon-ravioli.webp?v=202612041310'}</script>
+<script src="e.js?v=202612041310"></script>
 <script>
 (function(){
 var sec=document.getElementById('pull-up'),bs=sec.querySelectorAll('.wnav button'),box=document.getElementById('wd');
