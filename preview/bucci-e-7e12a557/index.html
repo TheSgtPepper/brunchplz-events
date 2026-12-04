@@ -2,7 +2,7 @@
 <meta name="robots" content="noindex,nofollow"><title>Bucci’s — Option E (draft mockup)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Oswald:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="e.css?v=202612032034"><style>
+<link rel="stylesheet" href="e.css?v=202612032059"><style>
 .sr{position:absolute;left:-9999px}
 /* 01 hero */
 .runway{height:calc(100vh + var(--s1,0px));height:calc(100svh + var(--s1,0px));min-height:calc(640px + var(--s1,0px));position:relative}
@@ -14,7 +14,7 @@
 .hero .what{max-width:640px;margin:26px auto 30px;font-size:clamp(16px,1.5vw,21px);line-height:1.35;font-weight:500;text-transform:uppercase;letter-spacing:.03em}
 .hero .ribrow{gap:14px}
 .hero .rib.o{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream);clip-path:none;padding:12px 30px}
-.hero .rib.o:hover{background:var(--cream);color:var(--red)}
+.hero .rib.o:hover{background:var(--white);color:var(--black)}
 .hero .rib.c{clip-path:none;padding:12px 30px}
 /* 02 pick */
 .sec{padding:110px 24px;text-align:center;position:relative;overflow:hidden}
@@ -33,7 +33,7 @@
 .dish h3{font-size:clamp(26px,2.6vw,36px);line-height:1}.dish .p{font-family:'Anton';font-size:clamp(26px,2.6vw,36px);line-height:1}
 .dish p{grid-column:1/3;font-size:15px;line-height:1.35;font-weight:500;text-transform:uppercase;opacity:.92}
 .pickcta{margin-top:40px;display:flex;justify-content:center;gap:16px;flex-wrap:wrap;align-items:center}
-.pickcta .rib{background:var(--w-fg);color:var(--w-bg);transition:background-color .45s,color .45s}
+.pickcta .rib{background:var(--black);color:var(--white)}
 .pickcta .more{font-weight:600;letter-spacing:.1em;text-transform:uppercase;font-size:14px;border-bottom:2px solid currentColor;padding-bottom:2px}
 .proof{max-width:1100px;margin:70px auto 0;display:grid;grid-template-columns:1fr 1fr 1fr;gap:18px;text-align:left}
 .proof .card{background:var(--cream);color:var(--red);padding:26px;border-radius:6px}
@@ -95,7 +95,7 @@
 .visit .tk{margin-top:6px}.visit .tk p{font-size:17px;line-height:1.4;font-weight:500;margin-bottom:10px}
 .addr2{font-size:20px;font-weight:600;text-transform:uppercase;letter-spacing:.04em;line-height:1.4;margin-bottom:14px}
 .visit .ribrow{margin-top:34px;gap:14px}
-.visit .rib{background:var(--cream);color:var(--red);clip-path:none;padding:13px 30px}.visit .rib.y{background:var(--yellow)}
+.visit .rib{background:var(--white);color:var(--black);clip-path:none;padding:13px 30px}.visit .rib.y{background:var(--gold);color:var(--black)}
 .visit .rib.o{background:transparent;color:var(--cream);box-shadow:inset 0 0 0 2px var(--cream)}
 /* 09 family */
 .fam{background:#9ccdfb;color:var(--red);--bg:#9ccdfb;--fg:var(--red)}
@@ -125,7 +125,7 @@
  <nav aria-label="Primary"><a class="dk" href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order online</a><a class="dk" href="#events">Events</a><a class="dk" href="#catering">Catering</a></nav>
  <nav aria-label="Visit"><a class="dk" href="#visit">Hours &amp; Location</a><a class="res" href="https://www.buccisitalian.com/reservations-1">Reserve</a></nav>
 </header>
-<div class="brand"><div class="brand-bg"></div><div class="brand-logo"><img class="rise" src="img/logo.png?v=202612032034" alt="Bucci’s Italian Scratch Kitchen"></div><div class="brand-b"><img src="img/b_mark.png?v=202612032034" alt=""></div><div class="brand-hint" role="button" tabindex="0">Scroll</div></div>
+<div class="brand"><div class="brand-bg"></div><div class="brand-logo"><img class="rise" src="img/logo.png?v=202612032059" alt="Bucci’s Italian Scratch Kitchen"></div><div class="brand-b"><img src="img/b_mark.png?v=202612032059" alt=""></div><div class="brand-hint" role="button" tabindex="0">Scroll</div></div>
 <button class="tab" type="button" aria-label="Open menu" aria-expanded="false"><span class="lbl">Menu</span></button>
 <div class="ovl" role="dialog" aria-label="Site menu">
  <a class="big" href="menu.html">The Menu</a>
@@ -139,8 +139,7 @@
  <div class="meta">320 W. Center Street, Marion, OH · 740-661-0042</div>
 </div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
-<path id="cp" d="M125,125 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/>
-<symbol id="hand" viewBox="0 0 36 36"><path fill="#d1890b" d="M20.035 18.576c-2.337 0-8.909-.521-11.246.648s-5.842 4.674-5.842 5.842-.14 4.502-.14 6.839c0 2.752 4.786 3.655 10.486 3.901 5.587.241 12.796-1.014 16.151-2.446 1.976-.844 3.437-2.106 3.581-7.89.124-4.956-2.181-18.241-2.475-19.446-1.149-4.71-2.571-1.716-2.581-1.746-.51-1.531-2.164-2.358-3.695-1.847-1.531.51-2.355 2.164-1.848 3.695.046.137 1.603 7.256 2.772 13.098.643 3.151.174 4.874-3.18 4.76-4.084-.139-3.544-2.685-1.983-5.408z"/><path fill="#d1890b" d="M16.946 22.785s3.56 3.082 5.772 2.387 5.671-18.206 2.508-22.044C22.99.414 19.033 2.103 19.701 5.623c.244 1.287 1.261 5.03 2.272 8.822.178.668-.21 3.411-.263 4.563-.157 3.447-4.764 3.777-4.764 3.777z"/><path fill="#f5b314" d="M17.356 22.952s5.464 3.077 7.509 2.033 3.127-16.824.717-21.101c-1.972-3.499-5.84-1.616-5.168 1.559.332 1.572 1.645 5.284 2.317 8.644.178.891-.045 3.119-.274 4.777-.467 3.381-5.101 4.088-5.101 4.088z"/><path fill="#d1890b" d="M18.663 23.043s3.56 2.968 5.772 2.215c2.212-.753 5.691-19.397 2.528-23.557-2.236-2.942-6.06-.719-5.391 2.718.229 1.176 1.468 4.603 2.272 9.267.223 1.292-.178 3.386-.416 5.263-.47 3.711-4.765 4.094-4.765 4.094z"/><path fill="#f5b314" d="M19.133 23.245s5.405 2.943 7.45 1.812S29.73 6.96 27.32 2.325c-1.972-3.792-5.706-1.079-5.035 2.361.352 1.804 1.614 5.305 2.317 8.777.18.887-.089 3.698-.401 5.748-.556 3.655-5.068 4.034-5.068 4.034z"/><path fill="#d1890b" d="M30.442 4.441C29.528.179 26.325.167 24.853 1.982c-1.573 1.939-.349 7.61.418 11.126 1.604 7.351-1.025 10.381-5.97 10.559-2.611.094 7.6 2.367 10.107 1.629 2.506-.738 2.099-11.001 2.037-12.578-.047-1.168-1.003-8.277-1.003-8.277z"/><path fill="#f5b314" d="M30.334 4.618C29.173.306 26.342.437 25.159 2.702c-.752 1.439-.177 4.789.596 9.784 1.188 7.676.272 11.543-5.546 12.184-2.597.286 4.201 3.197 6.531 2.016 2.331-1.181 5.761-2.303 5.882-3.465.18-1.724-.356-11.317-.624-12.297-1.044-3.828-1.664-6.306-1.664-6.306z"/><path fill="#d1890b" d="M20.214 18.264c-2.337 0-9.087-.209-11.424.96s-5.706 4.682-5.842 5.842c-.095.808.019 3.83.262 7.092.205 2.744 4.295 2.913 9.994 3.159 5.587.241 12.326-1.095 15.681-2.527 1.976-.844 3.531-1.798 3.676-7.582.124-4.956-.114-6.351-.517-7.524-1.253-3.644-4.064-13.376-4.075-13.406-.51-1.531-2.164-2.358-3.695-1.847-1.531.51-2.4 2.413-2.078 3.993.26 1.278.891 2.139 2.584 6.95.173.445.49 3.965.624 7.129.093 2.193-2.101 3.098-3.906 3.371-3.74.567-2.846-2.887-1.284-5.61z"/><path fill="#d1890b" d="M2.947 25.067c0 1.168 12.503-2.488 14.354-3.539 4.705-2.671 5.195-11.994 5.195-13.815s-.595-3.936-2.405-4.129c-1.699-.181-2.716.849-2.998 2.881C15.427 18.473 2.947 15.28 2.947 25.067z"/><path fill="#ffd36b" d="M32.189 17.406c-.247-2.237-.68-5.368-.992-6.081-.897-2.051-3.219-7.031-3.227-7.047-.827-1.641-1.91-2.062-3.441-1.552-1.531.51-2.126 2.519-1.418 4.366.475 1.24 2.308 5.277 2.532 6.06.172.517.725 4.789.654 8.041-.045 2.05-2.74 3.163-4.361 3.21-4.463.13-4.375-2.753-2.813-5.475l.313-.565c2.2-3.811 2.421-8.913 2.421-10.291 0-1.822-.134-3.348-1.842-3.98-1.604-.594-2.639.34-2.921 2.372C15.427 18.473 2.947 15.28 2.947 25.067c-.095.808.064 2.347.307 5.608.205 2.744 4.373 3.615 10.073 3.861 5.587.241 12.203-.314 15.557-1.746 1.976-.844 3.531-1.798 3.676-7.582.125-4.956-.235-6.569-.371-7.802z"/></symbol></defs></svg>
+<path id="cp" d="M125,125 m-100,0 a100,100 0 1,1 200,0 a100,100 0 1,1 -200,0"/></defs></svg>
 <main id="top">
 <div class="runway"><section class="hero" aria-label="Welcome"><div class="hero-bg" role="img" aria-label="Inside Bucci’s dining room, black and white with a red tint"></div>
  <div class="hero-txt"><h1>Made from<br>Scratch</h1>
@@ -148,7 +147,7 @@
  <div class="ribrow"><a class="rib y" href="menu.html">View Menu</a><a class="rib c" href="https://www.buccisitalian.com/reservations-1">Reserve</a><a class="rib o" href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order Online</a></div></div></section></div>
 
 <section class="sec pick" id="pull-up" aria-labelledby="pu">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Lunch Tue–Fri · Dinner Tue–Sat · Carryout</p>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Lunch Tue–Fri · Dinner Tue–Sat · Carryout</p>
  <h2 class="big" id="pu">Pull up a chair.</h2>
  <p class="lead">From freshly made pastas and signature pizzas to chef-driven specials, every dish is crafted with care and meant to be shared.</p>
  <div class="wnav" role="tablist" aria-label="Menu categories"><button type="button" role="tab" aria-selected="false" data-k="0">Starters</button><button type="button" role="tab" aria-selected="false" data-k="1">Pizza</button><button type="button" role="tab" aria-selected="false" data-k="2">Pasta</button><button type="button" role="tab" aria-selected="false" data-k="3">Entrées</button><button type="button" role="tab" aria-selected="false" data-k="4">Drinks</button></div>
@@ -164,7 +163,7 @@
 </section>
 
 <section class="sec hist" id="history" aria-labelledby="hh">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">The building</p><h2 class="big" id="hh">A little history.<br>A lot of character.</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">The building</p><h2 class="big" id="hh">A little history.<br>A lot of character.</h2>
  <div class="cols"><figure><img class="rv" src="img/car501.jpg" alt="Historic black-and-white photo of Columbus, Delaware &amp; Marion Railway interurban car No. 501"><figcaption>CD&amp;M parlor car No. 501, c. 1926–33 · Columbus Metropolitan Library via DPLA (no known copyright restrictions)</figcaption></figure>
  <div class="txt"><p>Before it was a restaurant, it was a stop on the line. In <b>1928</b> the Columbus, Delaware &amp; Marion Railway built the depot at 320 W. Center Street for its interurban electric trains, which carried passengers and freight between 1903 and 1933.</p>
  <p>Over the decades the building held utility offices and a haunted house, and sat vacant, before becoming a restaurant in the late 1990s. A careful renovation kept the old bones — exposed steel and brick — and today it’s home to Bucci’s, Passenger &amp; Rail Co. and Urban501, named for the 501 parlor car.</p>
@@ -174,7 +173,7 @@
 </section>
 
 <section class="sec pr" id="more" aria-labelledby="mt">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Passenger &amp; Rail Co.</p><h2 class="big" id="mt">More than dinner.</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Passenger &amp; Rail Co.</p><h2 class="big" id="mt">More than dinner.</h2>
  <div class="cols"><div><div class="three"><b>Music.</b><b>Spirits.</b><b>Games.</b></div>
  <p>Where music moves you, spirits lift you, and games bring people together — all inside a historic trolley station at the back of our building.</p>
  <p>Finish dinner, then stay a little longer.</p><div style="margin-top:20px"><a class="rib y" href="https://www.passengerandrail.com">Visit Passenger &amp; Rail Co.</a></div>
@@ -184,7 +183,7 @@
 
 <section class="sec ev" id="events" aria-labelledby="eh">
  <!-- EVENTS: in production this block can be fed automatically from Ticket Tailor (title, date, image, ticket URL). Static for now. -->
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Now through the holidays</p><h2 class="big" id="eh">What’s happening.</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Now through the holidays</p><h2 class="big" id="eh">What’s happening.</h2>
  <div class="cards">
   <article><img class="rv" src="img/santa.jpg" alt="Santa, Please! event artwork: a kids’ Christmas mission"><h3>Santa, Please!</h3><p class="when">Sundays, Nov 29 – Dec 20 · 3 PM &amp; 5 PM · $25 per person · under 2 free</p><p>Kids come in PJs for a 90-minute mission to save Christmas at Passenger &amp; Rail Co. Cocoa, a cookie, a sleigh bell, and a photo with Santa. Santa’s Gift Drive benefits foster kids through Marion County Children Services.</p><a class="rib y" href="https://www.santaplz.com/?utm_source=buccisitalian&utm_medium=website&utm_campaign=family_crosspromo">Get tickets</a></article>
   <article><img class="rv" src="img/xmasbar.jpg" alt="Concept rendering of the Christmas bar at Passenger &amp; Rail Co."><h3>Christmas Bar</h3><p class="when">Passenger &amp; Rail Co. · reservations are free</p><p>Cozy up at the back Christmas bar. Reservations hold your spot for 90 minutes. Bar seats are walk-in.</p><a class="rib y" href="https://buytickets.at/passengerrailchristmasbar/2511895">Reserve a time</a></article>
@@ -192,7 +191,7 @@
 </section>
 
 <section class="sec br" id="brunch" aria-labelledby="bh">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Every Saturday &amp; Sunday · 10 AM · ticketed</p><h2 class="big" id="bh">Brunch, Please!</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Every Saturday &amp; Sunday · 10 AM · ticketed</p><h2 class="big" id="bh">Brunch, Please!</h2>
  <div class="cols"><div class="ph"><img class="a rv" src="img/brunch.jpg" alt="A packed room singing and dancing at Brunch, Please!"><img class="b rv" src="img/pink.jpg" alt="Champagne cork popping against a pink, sparkling background"></div>
  <div><p class="t">It’s not just brunch. It’s a full-blown singalong party in the heart of Ohio. Mimosas flowing. Avocado toast and hash bowls covering tables. A room full of voices belting out every word to the throwbacks that defined generations.</p>
  <div class="stats"><div><b>15,000+</b><span>Guests</span></div><div><b>47</b><span>States</span></div><div><b>5</b><span>Countries</span></div></div>
@@ -200,12 +199,12 @@
 </section>
 
 <section class="sec cat" id="catering" aria-labelledby="ch">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Catering &amp; private dining</p><h2 class="big" id="ch">Feeding a crowd?</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Catering &amp; private dining</p><h2 class="big" id="ch">Feeding a crowd?</h2>
  <div class="cols"><img class="rv" src="img/diners.jpg" alt="A family seated around a table of Bucci’s dishes"><div><p>Grab-and-go catering for your next gathering. Tell us the date, the headcount and what you’re craving, and we’ll take it from there.</p><a class="rib" href="mailto:catering@buccisitalian.com?subject=Catering%20inquiry">Email catering@buccisitalian.com</a></div></div>
 </section>
 
 <section class="sec visit" id="visit" aria-labelledby="vh">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Hours &amp; Location</p><h2 class="big" id="vh">Come sit down.</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Hours &amp; Location</p><h2 class="big" id="vh">Come sit down.</h2>
  <div class="grid">
   <div class="box"><h3>Restaurant hours</h3><ul class="hrs"><li><span>Tue–Thu</span><b>11:30 AM – 9 PM</b></li><li><span>Fri</span><b>11:30 AM – 10 PM</b></li><li><span>Sat</span><b>4 – 10 PM</b></li><li><span>Sun &amp; Mon</span><b>Closed</b></li></ul>
    <div class="tk"><p style="margin-top:14px"><b>Separate from the restaurant:</b> Brunch, Please! is a ticketed event every Saturday and Sunday at 10 AM.</p></div></div>
@@ -216,21 +215,21 @@
 </section>
 
 <section class="sec fam" id="family" aria-labelledby="fh">
- <svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><p class="kick">Weddings &amp; celebrations</p><h2 class="big" id="fh">The rest of the family.</h2>
+ <span class="secb" aria-hidden="true"></span><p class="kick">Weddings &amp; celebrations</p><h2 class="big" id="fh">The rest of the family.</h2>
  <div class="venues">
   <div class="venue"><div class="th" role="img" aria-label="Photo placeholder for The Brickyard on Main">Photo needed</div><div><h3>The Brickyard on Main</h3><p>A sophisticated urban-style wedding venue in downtown Marion, combining modern and historic spaces.</p><a class="l" href="https://brickyardonmain.com/">brickyardonmain.com</a></div></div>
   <div class="venue"><div class="th" role="img" aria-label="Photo placeholder for Urban501">Photo needed</div><div><h3>Urban501</h3><p>A luxury wedding and event venue, named for the 501 parlor car. Courtyard, full bar and lounge.</p><a class="l" href="https://urban501.com/">urban501.com</a></div></div>
  </div>
 </section>
 </main>
-<footer class="foot"><svg class="hand " width="58" height="58" viewBox="0 0 36 36" aria-hidden="true" focusable="false"><use href="#hand"/></svg><h2>Marion’s home for<br>scratch-made Italian</h2>
+<footer class="foot"><span class="secb" aria-hidden="true"></span><h2>Marion’s home for<br>scratch-made Italian</h2>
  <p class="addr">Bucci’s Italian Scratch Kitchen<br>320 W. Center Street · Marion, OH 43302 · <a href="tel:+17406610042">740-661-0042</a></p>
  <div class="fnav"><a href="menu.html">Menu</a><a href="https://www.buccisitalian.com/reservations-1">Reserve</a><a href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order online</a><a href="index.html#catering">Catering</a><a href="https://www.buccisitalian.com/history">History</a></div>
- <p class="fine">Draft mockup · Option E · prices from the Nov 9, 2026 dinner menu and the Nov 2026 drink menu<br>🤌 icon: Twemoji (CC-BY 4.0), recolored</p>
+ <p class="fine">Draft mockup · Option E · prices from the Nov 9, 2026 dinner menu and the Nov 2026 drink menu</p>
 </footer>
 <nav class="bbar" aria-label="Quick links"><a href="menu.html">Menu</a><a class="res" href="https://www.buccisitalian.com/reservations-1">Reserve</a><a href="https://order.spoton.com/so-buccis-italian-scratch-kitchen-23266/marion-oh/67ec6fdfd5fc4329810f9ad0">Order</a><a href="#events">Events</a></nav>
 <script>window.W=[{"n": "Starters", "bg": "#f5b314", "fg": "#b3202a", "b": "Crispy, shareable, and the right way to start the table.", "id": "starters", "d": [{"n": "Arancini", "p": "13", "t": "crispy fried mozzarella rice balls, vodka sauce, parmesan"}, {"n": "Calamari", "p": "16", "t": "fried with pickled peppers, house marinara, parmesan"}, {"n": "Spinach Artichoke Dip", "p": "12", "t": "breadcrumb top, served with flatbread"}, {"n": "Starter Sampler", "p": "24", "t": "half portions of fried mozzarella, spinach artichoke dip, arancini and bruschetta"}]}, {"n": "Pizza", "bg": "#f6f0e6", "fg": "#b3202a", "b": "Every pie is 12 inches. Hot honey +2, gluten-free crust +2.", "id": "pizza", "d": [{"n": "Margherita", "p": "16", "t": "tomatoes, basil, buffalo mozzarella, four cheese blend"}, {"n": "Meatball", "p": "18", "t": "ricotta, house marinara, four cheese blend"}, {"n": "Supreme", "p": "18", "t": "pepperoni, sausage, peppers, onion, olives, mushrooms"}, {"n": "Sausage", "p": "18", "t": "sausage, peppers, goat cheese, four cheese blend"}]}, {"n": "Pasta", "bg": "#ffd36b", "fg": "#8f1620", "b": "Made in-house. Add sausage, chicken, meatball, shrimp or salmon.", "id": "pasta", "d": [{"n": "Cheesy Bacon Ravioli", "p": "22", "t": "baked in creamy alfredo, roasted peppers, caramelized onions, crispy bacon"}, {"n": "Penne", "p": "17", "t": "vodka sauce, spinach, mushrooms"}, {"n": "Fettuccine Alfredo", "p": "16", "t": "garlic and parmesan cream sauce"}, {"n": "Spaghetti", "p": "15", "t": "house marinara \u00b7 add meat sauce +2"}]}, {"n": "Entr\u00e9es", "bg": "#1f5a3a", "fg": "#f6f0e6", "b": "Chef-driven plates. Can\u2019t pick? The Tour of Italy covers three classics.", "id": "entrees", "d": [{"n": "Short Rib on Tortellini", "p": "30", "t": "braised over cheese tortellini, spinach, sundried tomatoes, alfredo, blue cheese, demi-glace"}, {"n": "Cajun Shrimp Alfredo", "p": "28", "t": "blackened shrimp, fettuccine, broccoli, creamy cajun alfredo"}, {"n": "Tuscan Salmon*", "p": "25", "t": "alfredo angel hair, sun dried tomato, spinach"}, {"n": "Tour of Italy", "p": "26", "t": "chicken parmesan, lasagna and fettuccine alfredo on one plate"}]}, {"n": "Drinks", "bg": "#9ccdfb", "fg": "#b3202a", "b": "Signature cocktails, with zero-proof versions too.", "id": "drinks", "d": [{"n": "Cinnamon Smoked Old Fashioned", "p": "15", "t": "Woodford Reserve, orange, maple, cinnamon-bark smoke"}, {"n": "Banana Hammock Manhattan", "p": "14", "t": "bourbon, walnut, banana bread syrup"}, {"n": "Cold Snap Paloma", "p": "13", "t": "reposado tequila, grapefruit, Campari"}, {"n": "Fat Bottomed Pear Sour", "p": "12", "t": "spiced rum, pear"}]}];</script>
-<script src="e.js?v=202612032034"></script>
+<script src="e.js?v=202612032059"></script>
 <script>
 (function(){
 var sec=document.getElementById('pull-up'),bs=sec.querySelectorAll('.wnav button'),box=document.getElementById('wd');
