@@ -81,13 +81,27 @@
   // dish cards (shared by home teaser): pastel tile + price medallion, name marquee on hover
   var PAL=[['#ff9fc0','#b3202a'],['#9ccdfb','#b3202a'],['#f6f0e6','#b3202a'],['#b3202a','#f6f0e6'],['#f5b314','#b3202a'],['#1f5a3a','#f6f0e6']];
   function esc(x){return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;')}
+  var DISH_IMG=window.DISH_IMG||{
+    'Calamari':'img/dishes/calamari.webp',
+    'Spinach Artichoke Dip':'img/dishes/spinach-artichoke-dip.webp',
+    'Bruschetta':'img/dishes/bruschetta.webp',
+    'Wedge Salad':'img/dishes/wedge-salad.webp',
+    'Italian House Salad':'img/dishes/italian-house-salad.webp',
+    'Penne':'img/dishes/penne.webp',
+    'Supreme':'img/dishes/supreme-pizza.webp',
+    'Rigatoni':'img/dishes/rigatoni.webp',
+    'Tuscan Salmon*':'img/dishes/tuscan-salmon.webp',
+    'Lasagna':'img/dishes/lasagna.webp'
+  };
+  window.DISH_IMG=DISH_IMG;
   window.dishCards=function(items,bg,cat){
     var ex=(bg||'').toLowerCase(),pal=PAL.filter(function(q){var b=q[0];if(b===ex)return false;if((ex==='#ffd36b'||ex==='#f5b314')&&b==='#f5b314')return false;return true});
     return items.map(function(d,i){
       var c=pal[i%pal.length],words=String(d.n).split(/\s+/),grp='<span class="ml sm">'+esc(cat)+'</span>'+words.map(function(w){return '<span class="ml">'+esc(w)+'</span>'}).join(''),lines='';
       for(var k=0;k<8;k++)lines+=grp;
       var price=/^\d/.test(d.p)?'<sup>$</sup>'+esc(d.p):esc(d.p);
-      return '<article class="dcard" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div><div class="dm">'+price+'</div></div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
+      var src=DISH_IMG[d.n], pic=src?'<img class="di" src="'+src+'" alt="'+esc(d.n)+'" width="800" height="1000">':'';
+      return '<article class="dcard'+(src?' has-pic':'')+'" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div>'+pic+'<div class="dm">'+price+'</div></div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
   };
   // stacked panels: each .stk sticks (bottom-aligned if taller than the screen) and the next slides over it
   var stk=[].slice.call(document.querySelectorAll('.stk'));
