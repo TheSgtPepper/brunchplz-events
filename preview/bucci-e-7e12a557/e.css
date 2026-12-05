@@ -79,8 +79,8 @@ html.static .seal svg{animation:none}
 .foot{padding:80px 18px 40px}.foot .addr{font-size:16px}.foot .fnav{gap:18px;font-size:14px}
 }
 
-/* ---------- logo: floating mark (double lines + flanking words). Letters fly out on scroll, B slides to center. ---------- */
-.hmark{--W:376px;--H:158px;--cW:76px;--cH:102px;--LG:230px;--ease:cubic-bezier(.19,1,.22,1);
+/* ---------- logo: floating mark (double lines + flanking words). Letters fly out on scroll, B centers, laurels tuck in. ---------- */
+.hmark{--W:376px;--H:158px;--cW:128px;--cH:118px;--LG:230px;--ease:cubic-bezier(.19,1,.22,1);
  position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:62;width:var(--W);height:var(--H);padding:0;border:0;background:#000;border-radius:0 0 16px 16px;overflow:hidden;cursor:pointer;color:#f7d270;-webkit-tap-highlight-color:transparent;
  transition:width .65s var(--ease),height .65s var(--ease),border-radius .65s var(--ease)}
 .hmark.is-collapsed{width:var(--cW);height:var(--cH);transition:width .6s var(--ease) .45s,height .6s var(--ease) .45s}
@@ -89,18 +89,17 @@ html.static .seal svg{animation:none}
 @media(hover:hover) and (pointer:fine){.hmark:hover .hm-lines{transform:scaleX(.8)}}
 .hmark:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
 .hmark:focus-visible .hm-lines{transform:scaleX(.8)}
-.hmark.is-collapsed .hm-lines{--lw:36px}
+.hmark.is-collapsed .hm-lines{--lw:52px}
 body.menu-open .hm-lines i:first-child{transform:translate3d(0,5px,0) rotate(-8deg)}
 body.menu-open .hm-lines i:last-child{transform:translate3d(0,-5px,0) rotate(8deg)}
 .hmark:active .hm-lines{transform:scaleX(.65)}
 .lg{position:absolute;left:50%;top:42px;width:var(--LG);margin-left:calc(var(--LG)/-2);aspect-ratio:483/191;transform-origin:50% 0;transition:transform .6s var(--ease)}
-.hmark.is-collapsed .lg{transform:translate3d(0,-2px,0) scale(.535);transition:transform .6s var(--ease) .4s}
+.hmark.is-collapsed .lg{transform:translate3d(0,-2px,0) scale(.72);transition:transform .6s var(--ease) .4s}
 .lg .g{position:absolute;left:0;top:0;width:100%;height:100%;display:block;will-change:transform,opacity;
  transition:transform .75s var(--ease),opacity .45s ease}
 .hmark.is-collapsed .g{opacity:0;transition:transform .7s var(--ease),opacity .4s ease .12s}
-.hmark.is-collapsed .g.b{opacity:1;transform:translate3d(24%,0,0);transition:transform .75s var(--ease) .38s}
-.hmark.is-collapsed .g.ll{transform:translate3d(-60%,0,0)}
-.hmark.is-collapsed .g.lr{transform:translate3d(60%,0,0)}
+.hmark.is-collapsed .g.b,.hmark.is-collapsed .g.ll{opacity:1;transform:translate3d(24%,0,0);transition:transform .75s var(--ease) .38s}
+.hmark.is-collapsed .g.lr{opacity:1;transform:translate3d(-48.24%,0,0);transition:transform .8s var(--ease) .42s}
 .hmark.is-collapsed .g.tag{transform:translate3d(0,120%,0)}
 .hmark.is-collapsed .g.u{transform:translate3d(0,140%,0) rotate(6deg);transition-delay:0s,.02s}
 .hmark.is-collapsed .g.c1{transform:translate3d(0,-140%,0) rotate(-8deg);transition-delay:0s,.06s}
@@ -109,8 +108,9 @@ body.menu-open .hm-lines i:last-child{transform:translate3d(0,-5px,0) rotate(8de
 .hmark.is-collapsed .g.ap{transform:translate3d(0,-140%,0) rotate(10deg);transition-delay:.1s,.14s}
 .hmark.is-collapsed .g.s{transform:translate3d(0,140%,0) rotate(-8deg);transition-delay:.12s,.16s}
 /* when expanding again, letters return a touch after the B slides back */
-.hmark:not(.is-collapsed) .g.b{transition:transform .7s var(--ease)}
-.hmark:not(.is-collapsed) .g:not(.b){transition:transform .8s var(--ease) .12s,opacity .5s ease .12s}
+.hmark:not(.is-collapsed) .g.b,.hmark:not(.is-collapsed) .g.ll{transition:transform .7s var(--ease)}
+.hmark:not(.is-collapsed) .g.lr{transition:transform .8s var(--ease)}
+.hmark:not(.is-collapsed) .g:not(.b):not(.ll):not(.lr){transition:transform .8s var(--ease) .12s,opacity .5s ease .12s}
 .hm-side{position:absolute;top:72px;font-family:'Oswald',sans-serif;font-weight:600;font-size:10px;line-height:1.25;letter-spacing:.16em;text-transform:uppercase;color:#f7d270;opacity:.92;transition:opacity .3s}
 .hm-side.l{left:16px;text-align:left}.hm-side.r{right:16px;text-align:right}
 .hmark.is-collapsed .hm-side{opacity:0;transition:opacity .25s}
@@ -118,10 +118,10 @@ body.menu-open .hm-lines i:last-child{transform:translate3d(0,-5px,0) rotate(8de
 html.rm .hmark,html.rm .hmark *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.hmark,.hmark *{transition:none!important}}
 @media(max-width:760px){
-.hmark{--W:300px;--H:136px;--cW:68px;--cH:96px;--LG:180px}
+.hmark{--W:300px;--H:136px;--cW:112px;--cH:108px;--LG:180px}
 .hm-lines{top:15px}
 .lg{top:38px}
-.hmark.is-collapsed .lg{transform:translate3d(0,-1px,0) scale(.56)}
+.hmark.is-collapsed .lg{transform:translate3d(0,-1px,0) scale(.72)}
 .hm-side{top:60px;font-size:8px;letter-spacing:.12em}
 .hm-side.l{left:12px}.hm-side.r{right:12px}
 }
