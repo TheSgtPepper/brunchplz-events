@@ -1,23 +1,7 @@
 {
- "generated": 1796455647,
+ "generated": 1796490126,
  "source": "Ticket Tailor (public event info only)",
  "events": [
-  {
-   "id": "ev_8798003",
-   "name": "BRUNCH, PLEASE!",
-   "theme": "",
-   "date": "2026-12-05",
-   "day": "Sat",
-   "time": "10AM",
-   "start_iso": "2026-12-05T10:00:00-05:00",
-   "label": "Sat Dec 5, 2026 10:00 AM",
-   "from_price": 28.0,
-   "left": 0,
-   "badge": "SOLD OUT",
-   "sold_out": true,
-   "url": "https://tickets.brunchplz.com/events/brickyardonmain/2339567",
-   "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8798003/chk/914501bbf23999e42c5265fba1648588/"
-  },
   {
    "id": "ev_8798004",
    "name": "BRUNCH, PLEASE!",
