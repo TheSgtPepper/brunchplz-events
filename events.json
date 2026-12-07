@@ -1,5 +1,5 @@
 {
- "generated": 1796613479,
+ "generated": 1796655688,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -140,8 +140,8 @@
    "start_iso": "2027-01-09T10:00:00-05:00",
    "label": "Sat Jan 9, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 34,
-   "badge": "34 left",
+   "left": 31,
+   "badge": "31 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2424218",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9110193/chk/e92040090b5a3a139deeff85a75aba21/"
@@ -300,8 +300,8 @@
    "start_iso": "2027-02-13T10:00:00-05:00",
    "label": "Sat Feb 13, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 38,
-   "badge": "38 left",
+   "left": 29,
+   "badge": "29 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471794",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267216/chk/d1b6597977e0d40bd17a25492b8594ab/"
