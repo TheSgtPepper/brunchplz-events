@@ -44,6 +44,49 @@
     }
     if(!tickN){tickN=requestAnimationFrame(function(){tickN=0;tone()})}
   }
+  // chef hologram: scroll parallax (plate vs cut-out chef) + tilt (mouse on desktop, DeviceOrientation on phones after a tap). rAF + lerp, capped; off for reduced motion.
+  (function(){
+    var fig=document.querySelector('[data-holo]');if(!fig||rm)return;
+    var wrap=fig.querySelector('.pxw'),fg=fig.querySelector('.hl-fg'),sh=fig.querySelector('.sheen'),hint=fig.querySelector('.tilt-hint');
+    var tx=0,ty=0,cx=0,cy=0,vis=false,raf=0,live=false,g0=null,b0=null;
+    var CAP=6,ROT=5;
+    function clamp(v){return v<-1?-1:v>1?1:v}
+    function frame(){
+      raf=0;var vh=innerHeight,r=fig.getBoundingClientRect(),h=r.height;
+      var p=clamp((r.top+h/2-vh/2)/(vh/2+h/2));
+      cx+=(tx-cx)*.08;cy+=(ty-cy)*.08;
+      wrap.style.transform='translate3d('+(-cx*CAP).toFixed(2)+'px,'+(-p*h*.07-cy*CAP).toFixed(2)+'px,0)';
+      fg.style.transform='translate3d('+(cx*CAP*2).toFixed(2)+'px,'+(-p*h*.025+cy*CAP).toFixed(2)+'px,0)';
+      fig.style.transform=(Math.abs(cx)+Math.abs(cy)>.002)?'rotateX('+(-cy*ROT).toFixed(2)+'deg) rotateY('+(cx*ROT).toFixed(2)+'deg)':'';
+      sh.style.transform='translate3d('+(cx*28-p*10).toFixed(1)+'%,'+(cy*18).toFixed(1)+'%,0)';
+      if(vis&&(Math.abs(tx-cx)>.001||Math.abs(ty-cy)>.001))raf=requestAnimationFrame(frame);
+    }
+    function kick(){if(!raf&&vis)raf=requestAnimationFrame(frame)}
+    new IntersectionObserver(function(e){vis=e[0].isIntersecting;kick()},{rootMargin:'80px 0px'}).observe(fig);
+    addEventListener('scroll',kick,{passive:true});addEventListener('resize',kick);
+    // desktop: follow the mouse over the chef section
+    var fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
+    if(fine){
+      var sec=fig.closest('section')||fig;
+      sec.addEventListener('pointermove',function(ev){var r=fig.getBoundingClientRect();tx=clamp((ev.clientX-(r.left+r.width/2))/(r.width*.9));ty=clamp((ev.clientY-(r.top+r.height/2))/(r.height*.9));if(!live){live=true;fig.classList.add('live')}kick()});
+      sec.addEventListener('pointerleave',function(){tx=0;ty=0;kick()});
+    }else if(window.DeviceOrientationEvent&&hint){
+      hint.hidden=false;
+      function onOri(e){if(e.gamma==null)return;if(g0===null){g0=e.gamma;b0=e.beta}
+        tx=clamp((e.gamma-g0)/18);ty=clamp((e.beta-b0)/18);kick()}
+      function start(){
+        function go(){addEventListener('deviceorientation',onOri);live=true;fig.classList.add('live');hint.hidden=true}
+        var D=window.DeviceOrientationEvent;
+        if(typeof D.requestPermission==='function'){D.requestPermission().then(function(st){if(st==='granted')go();else hint.textContent='Tilt is off'}).catch(function(){hint.textContent='Tilt is off'})}
+        else go();
+      }
+      hint.addEventListener('click',function(ev){ev.stopPropagation();start()});
+      fig.addEventListener('click',function(){if(!live)start()});
+      // re-center when the phone is put back level-ish after a while
+      addEventListener('orientationchange',function(){g0=null});
+    }
+    vis=true;frame();
+  })();
   addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',function(){lastTone=null;onScroll()});
   onScroll();tone();setTimeout(function(){lastTone=null;tone()},700);
   // menu button
