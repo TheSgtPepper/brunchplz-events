@@ -81,7 +81,7 @@ html.static .seal svg{animation:none}
 }
 
 /* ---------- logo: floating mark (double lines + flanking words). Letters fly out on scroll, B centers, laurels tuck in. ---------- */
-.hmark{--W:376px;--H:158px;--cW:148px;--cH:118px;--LG:230px;--ease:cubic-bezier(.19,1,.22,1);
+.hmark{--W:280px;--H:158px;--cW:112px;--cH:118px;--LG:230px;--ease:cubic-bezier(.19,1,.22,1);
  position:fixed;top:0;left:50%;transform:translateX(-50%);z-index:62;width:var(--W);height:var(--H);padding:0;border:0;background:#000;border-radius:0 0 16px 16px;overflow:hidden;cursor:pointer;color:#f7d270;-webkit-tap-highlight-color:transparent;
  transition:width .65s var(--ease),height .65s var(--ease),border-radius .65s var(--ease)}
 .hmark.is-collapsed{width:var(--cW);height:var(--cH);transition:width .6s var(--ease) .55s,height .6s var(--ease) .55s}
@@ -119,7 +119,7 @@ body.menu-open .hm-lines i:last-child{transform:translate3d(0,-5px,0) rotate(8de
 html.rm .hmark,html.rm .hmark *{transition:none!important}
 @media(prefers-reduced-motion:reduce){.hmark,.hmark *{transition:none!important}}
 @media(max-width:760px){
-.hmark{--W:300px;--H:136px;--cW:132px;--cH:108px;--LG:180px}
+.hmark{--W:234px;--H:136px;--cW:106px;--cH:108px;--LG:180px}
 .hm-lines{top:15px}
 .lg{top:38px}
 .hmark.is-collapsed .lg{transform:translate3d(0,-1px,0) scale(.72)}
