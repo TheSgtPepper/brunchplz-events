@@ -247,6 +247,10 @@ body.menu-open .mockflag{display:none}
 @media(max-width:760px){
 :root{--headClear:calc(124px + env(safe-area-inset-top,0px))}
 /* Safari 26 tints the status bar only from a full-width fixed bar at the top edge (>=90% wide, >10px tall). The narrow tab alone leaves the status bar showing the photo. */
-body:before{content:"";position:fixed;left:0;right:0;top:0;height:max(12px,env(safe-area-inset-top,0px));background:#000;z-index:63;pointer-events:none}
+/* solid black top bar: starts 400px ABOVE the fixed viewport so it also paints the status-bar strip when Safari puts that outside the layout viewport (env() = 0 there), and ends 12px into the viewport where the tab hangs from it. A real full-width fixed element at the top edge also makes Safari 26 tint the status bar black. */
+html{background:#000}
 .mockflag{top:50%;bottom:auto;left:auto;right:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:8px;padding:6px 3px;opacity:.5;letter-spacing:.14em}
 }
+
+.topbar{display:none}
+@media(max-width:760px){.topbar{display:block;position:fixed;left:0;right:0;top:-400px;height:calc(400px + max(12px,env(safe-area-inset-top,0px)));background:#000;z-index:63}}
