@@ -208,14 +208,6 @@ html.rm .mqi{animation:none}
 @media(max-width:760px){.stk{border-radius:22px 22px 0 0}}
 html.static .sec.stk,html.rm .sec.stk,html.static .stk,html.rm .stk{position:relative!important;top:auto!important}
 
-/* marquee band */
-.ticker{position:relative;background:var(--red);color:var(--cream);overflow:hidden;padding:clamp(16px,2.2vw,32px) 0;white-space:nowrap}
-.ticker .tk{display:inline-flex;align-items:center;gap:clamp(24px,3vw,48px);animation:tkx 40s linear infinite;will-change:transform}
-.ticker .tk span{font-family:var(--display);font-weight:800;font-variation-settings:'wdth' 78,'opsz' 96;font-size:clamp(44px,7vw,112px);text-transform:uppercase;line-height:1}
-.ticker .tk i{width:clamp(12px,1.4vw,22px);height:clamp(12px,1.4vw,22px);border-radius:50%;background:var(--yellow);flex:0 0 auto}
-@keyframes tkx{to{transform:translate3d(-50%,0,0)}}
-.ticker:hover .tk{animation-play-state:paused}
-html.rm .ticker .tk{animation:none}
 
 /* footer: socials, giant line, nav split around a rotating seal, legal row */
 .foot{padding:clamp(90px,10vw,150px) 24px 44px}
