@@ -4,6 +4,9 @@
   if(rm)html.classList.add('static','rm');
   if(/[?&]menuopen/.test(Q))body.classList.add('menu-open');
   var isHome=body.classList.contains('home');
+  // hero = real visible height (iOS 26 Safari: 100svh is shorter than the area above the fixed bottom bar). Only re-measure on width change so the toolbar collapsing doesn't resize it.
+  var hW=0;function heroH(){if(innerWidth===hW)return;hW=innerWidth;html.style.setProperty('--heroH',innerHeight+'px')}
+  heroH();addEventListener('resize',heroH);addEventListener('orientationchange',function(){hW=0;setTimeout(heroH,250)});
   var tab=document.getElementById('hmark');
   var collapsed=tab&&tab.classList.contains('is-collapsed');
   // header nav color follows whatever section sits under it (no solid bar)

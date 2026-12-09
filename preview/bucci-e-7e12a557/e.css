@@ -240,3 +240,13 @@ html.rm .ticker .tk{animation:none}
 body.menu-open .mockflag{display:none}
 .mhero{padding-top:185px!important;box-sizing:border-box}
 @media(max-width:760px){.mhero{padding-top:170px!important}}
+
+/* ---- iOS edge fixes (Dec 8) ---- */
+/* tab hangs from the very top: on notched phones with viewport-fit=cover the fixed top sits under the status bar, so pad by the inset */
+.hmark{box-sizing:content-box;border-top:env(safe-area-inset-top,0px) solid #000}
+@media(max-width:760px){
+:root{--headClear:calc(124px + env(safe-area-inset-top,0px))}
+/* Safari 26 tints the status bar only from a full-width fixed bar at the top edge (>=90% wide, >10px tall). The narrow tab alone leaves the status bar showing the photo. */
+body:before{content:"";position:fixed;left:0;right:0;top:0;height:max(12px,env(safe-area-inset-top,0px));background:#000;z-index:63;pointer-events:none}
+.mockflag{top:50%;bottom:auto;left:auto;right:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:8px;padding:6px 3px;opacity:.5;letter-spacing:.14em}
+}
