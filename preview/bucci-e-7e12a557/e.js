@@ -4,8 +4,6 @@
   if(rm)html.classList.add('static','rm');
   if(/[?&]menuopen/.test(Q))body.classList.add('menu-open');
   var isHome=body.classList.contains('home');
-  // top bar takes taps (Safari's status-bar color sampler can skip pointer-events:none layers); pass taps over the tab through to it
-  var tb=document.querySelector('.topbar');if(tb)tb.addEventListener('click',function(ev){var t=document.getElementById('hmark');if(!t)return;var r=t.getBoundingClientRect();if(ev.clientX>=r.left&&ev.clientX<=r.right)t.click()});
   // hero = real visible height (iOS 26 Safari: 100svh is shorter than the area above the fixed bottom bar). Only re-measure on width change so the toolbar collapsing doesn't resize it.
   var hW=0;function heroH(){if(innerWidth===hW)return;hW=innerWidth;html.style.setProperty('--heroH',innerHeight+'px')}
   heroH();addEventListener('resize',heroH);addEventListener('orientationchange',function(){hW=0;setTimeout(heroH,250)});
@@ -17,7 +15,7 @@
   function bgAt(x,y){
     var els=document.elementsFromPoint(x,y);
     for(var i=0;i<els.length;i++){
-      var e=els[i];if(e.closest&&e.closest('.hdr,.hmark,.mockflag,.ovl,.bbar,.topbar'))continue;
+      var e=els[i];if(e.closest&&e.closest('.hdr,.hmark,.mockflag,.ovl,.bbar'))continue;
       for(var n=e;n&&n!==document.documentElement;n=n.parentElement){var c=parse(getComputedStyle(n).backgroundColor);if(c&&c.a>.5)return c}
     }
     var c2=parse(getComputedStyle(body).backgroundColor);return c2||{r:246,g:240,b:230,a:1}
