@@ -110,8 +110,9 @@
   // stacked panels: each .stk sticks (bottom-aligned if taller than the screen) and the next slides over it
   var stk=[].slice.call(document.querySelectorAll('.stk'));
   function setStk(){
-    if(!stk.length)return;var vh=innerHeight;
-    stk.forEach(function(el){el.style.top=Math.min(0,vh-el.offsetHeight)+'px'});
+    if(!stk.length)return;var vh=innerHeight,bb=document.querySelector('.bbar'),bh=(bb&&getComputedStyle(bb).display!='none')?bb.offsetHeight:0;
+    // bottom-align tall panels to the top of the mobile bottom bar so nothing hides behind it
+    stk.forEach(function(el){el.style.top=Math.min(0,vh-bh-el.offsetHeight)+'px'});
   }
   if(stk.length&&!rm){
     setStk();addEventListener('resize',setStk);addEventListener('load',setStk);
