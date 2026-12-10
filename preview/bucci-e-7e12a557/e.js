@@ -139,6 +139,8 @@
   window.DISH_IMG=DISH_IMG;
   window.dishCards=function(items,bg,cat){
     var ex=(bg||'').toLowerCase(),pal=PAL.filter(function(q){var b=q[0];if(b===ex)return false;if((ex==='#ffd36b'||ex==='#f5b314')&&b==='#f5b314')return false;return true});
+    // dish photos kept in DISH_IMG but hidden for now; set window.SHOW_DISH_PICS=true to bring photo tiles back
+    if(!window.SHOW_DISH_PICS)return items.map(function(d){return '<article class="dcard txt"><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
     return items.map(function(d,i){
       var c=pal[i%pal.length],words=String(d.n).split(/\s+/),grp='<span class="ml sm">'+esc(cat)+'</span>'+words.map(function(w){return '<span class="ml">'+esc(w)+'</span>'}).join(''),lines='';
       for(var k=0;k<8;k++)lines+=grp;

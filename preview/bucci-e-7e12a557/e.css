@@ -247,3 +247,12 @@ body.menu-open .mockflag{display:none}
 /* prices removed (Dec 10): photo cards drop the badge; plain cards keep the circle as a dish-initial monogram; seal says Chef's pick */
 .dm.dl{font-size:clamp(64px,7vw,110px);line-height:1;padding-top:.06em}
 .seal .in span.pick,.world .seal .in span.pick{font-size:14px!important;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}
+
+/* text-only menu cards (photos hidden for now, Dec 10) */
+.dgrid.txt{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 clamp(24px,3vw,48px);max-width:1180px;text-align:left;margin-left:auto;margin-right:auto;padding:0;overflow:visible}
+.dgrid.txt .dcard{flex:none;align-items:stretch;border-top:2px solid currentColor;padding:16px 0 22px}
+.dgrid.txt .dcard h3{margin-top:0;font-size:clamp(18px,1.55vw,23px);line-height:1.05}
+.dgrid.txt .dcard p{margin-top:7px;max-width:none;font-size:13px;line-height:1.35;opacity:.9}
+#wd.txt{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}
+@media(max-width:900px){.dgrid.txt,#wd.txt{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:760px){.dgrid.txt,.dgrid.menu.txt,#wd.txt{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-left:0;margin-right:0;padding:0}.dgrid.txt .dcard{padding:14px 0 16px}.dgrid.txt .dcard h3{font-size:18px}.dgrid.txt .dcard p{font-size:12.5px}}
