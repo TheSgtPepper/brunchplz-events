@@ -253,6 +253,6 @@ body.menu-open .mockflag{display:none}
 .dgrid.txt .dcard{flex:none;align-items:stretch;border-top:2px solid currentColor;padding:16px 0 22px}
 .dgrid.txt .dcard h3{margin-top:0;font-size:clamp(18px,1.55vw,23px);line-height:1.05}
 .dgrid.txt .dcard p{margin-top:7px;max-width:none;font-size:13px;line-height:1.35;opacity:.9}
-#wd.txt{grid-template-columns:repeat(2,minmax(0,1fr));max-width:980px}
+#wd.txt{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px}
 @media(max-width:900px){.dgrid.txt,#wd.txt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.dgrid.txt,.dgrid.menu.txt,#wd.txt{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-left:0;margin-right:0;padding:0}.dgrid.txt .dcard{padding:14px 0 16px}.dgrid.txt .dcard h3{font-size:18px}.dgrid.txt .dcard p{font-size:12.5px}}
