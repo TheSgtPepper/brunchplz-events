@@ -1,5 +1,5 @@
 {
- "generated": 1796833396,
+ "generated": 1796885161,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -44,9 +44,9 @@
    "start_iso": "2026-12-19T10:00:00-05:00",
    "label": "Sat Dec 19, 2026 10:00 AM",
    "from_price": 28.0,
-   "left": 1,
-   "badge": "Almost gone",
-   "sold_out": false,
+   "left": 0,
+   "badge": "SOLD OUT",
+   "sold_out": true,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2339571",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8798007/chk/a758fece77de2f44194d863ee878fcc0/"
   },
@@ -107,8 +107,8 @@
    "time": "10AM",
    "start_iso": "2027-01-02T10:00:00-05:00",
    "label": "Sat Jan 2, 2027 10:00 AM",
-   "from_price": 28.0,
-   "left": 6,
+   "from_price": 30.0,
+   "left": 1,
    "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2393002",
@@ -300,8 +300,8 @@
    "start_iso": "2027-02-13T10:00:00-05:00",
    "label": "Sat Feb 13, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 29,
-   "badge": "29 left",
+   "left": 25,
+   "badge": "25 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471794",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267216/chk/d1b6597977e0d40bd17a25492b8594ab/"
