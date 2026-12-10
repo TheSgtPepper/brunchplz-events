@@ -168,9 +168,16 @@
   function upd(){tick=false;var r=sec.getBoundingClientRect(),vh=innerHeight;
     if(r.bottom<-50||r.top>vh+50)return;
     var c=(r.top+r.height/2-vh/2);
-    var lim=r.height*.2;var by=Math.max(-lim,Math.min(lim,c*-.18));
+    var lim=r.height*.08;var by=Math.max(-lim,Math.min(lim,c*-.18));
     bg.style.transform='translate3d(0,'+by.toFixed(1)+'px,0)';
     if(ph)ph.style.transform='translate3d(0,'+(c*.05).toFixed(1)+'px,0)';}
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
+})();
+
+// history video: play only while the section is on screen (saves battery); skip entirely for reduced motion
+(function(){
+  var v=document.querySelector('#history .hvid');if(!v)return;
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search)){v.removeAttribute('autoplay');v.pause();return}
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{rootMargin:'100px'}).observe(document.getElementById('history'))}
 })();
