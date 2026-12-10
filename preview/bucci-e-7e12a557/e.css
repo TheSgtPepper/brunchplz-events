@@ -243,3 +243,7 @@ body.menu-open .mockflag{display:none}
 
 .mockflag{top:50%;bottom:auto;left:auto;right:0;writing-mode:vertical-rl;transform:translateY(-50%) rotate(180deg);font-size:8px;padding:6px 3px;opacity:.5;letter-spacing:.14em}
 }
+
+/* prices removed (Dec 10): photo cards drop the badge; plain cards keep the circle as a dish-initial monogram; seal says Chef's pick */
+.dm.dl{font-size:clamp(64px,7vw,110px);line-height:1;padding-top:.06em}
+.seal .in span.pick,.world .seal .in span.pick{font-size:14px!important;letter-spacing:.14em;text-transform:uppercase;margin-top:8px}

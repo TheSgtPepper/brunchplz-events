@@ -142,9 +142,9 @@
     return items.map(function(d,i){
       var c=pal[i%pal.length],words=String(d.n).split(/\s+/),grp='<span class="ml sm">'+esc(cat)+'</span>'+words.map(function(w){return '<span class="ml">'+esc(w)+'</span>'}).join(''),lines='';
       for(var k=0;k<8;k++)lines+=grp;
-      var price=/^\d/.test(d.p)?'<sup>$</sup>'+esc(d.p):esc(d.p);
+      var ini=esc(String(d.n).trim().charAt(0).toUpperCase());
       var src=DISH_IMG[d.n], pic=src?'<img class="di" src="'+src+'" alt="'+esc(d.n)+'" width="800" height="1000">':'';
-      return '<article class="dcard'+(src?' has-pic':'')+'" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div>'+pic+'<div class="dm">'+price+'</div></div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
+      return '<article class="dcard'+(src?' has-pic':'')+'" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div>'+pic+(src?'':'<div class="dm dl" aria-hidden="true">'+ini+'</div>')+'</div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
   };
   // stacked panels: each .stk sticks (bottom-aligned if taller than the screen) and the next slides over it
   var stk=[].slice.call(document.querySelectorAll('.stk'));
