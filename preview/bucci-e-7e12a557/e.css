@@ -1,5 +1,7 @@
+/* display face: Barlow Condensed (free, SIL OFL) as the closest free match to Don Molinico's FF Super Grotesk Condensed (Alex, Dec 10). One 700 file serves the 500-900 display weights so nothing is faux-bolded. */
+@font-face{font-family:'Barlow Condensed Bucci';src:url('fonts/BarlowCondensed-700-latin.woff2') format('woff2');font-weight:500 900;font-style:normal;font-display:swap}
 @font-face{font-family:'Bricolage Grotesque';src:url('fonts/BricolageGrotesque.woff2') format('woff2');font-weight:200 800;font-style:normal;font-display:swap}
-:root{--display:'Bricolage Grotesque',Helvetica,sans-serif;--sans:'Bricolage Grotesque',Helvetica,sans-serif;--red:#b3202a;--red2:#8f1620;--green:#1f5a3a;--cream:#f6f0e6;--yellow:#f5b314;--gold:#c9a25a;--ink:#1c1714;--bg:var(--cream);--fg:var(--red);--headClear:132px}
+:root{--display:'Barlow Condensed Bucci','Bricolage Grotesque',Helvetica,sans-serif;--sans:'Bricolage Grotesque',Helvetica,sans-serif;--red:#b3202a;--red2:#8f1620;--green:#1f5a3a;--cream:#f6f0e6;--yellow:#f5b314;--gold:#c4a263;--ink:#1c1714;--bg:var(--cream);--fg:var(--red);--headClear:132px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);font-weight:600;font-variation-settings:'wdth' 97,'opsz' 18;background:var(--bg);color:var(--fg);overflow-x:hidden;transition:background-color .7s ease,color .7s ease;-webkit-font-smoothing:antialiased}
@@ -8,7 +10,7 @@ a{color:inherit;text-decoration:none}
 .up{text-transform:uppercase;letter-spacing:.04em}
 
 /* ---------- header: hanging logo tab that becomes the menu ---------- */
-.hdr{position:fixed;inset:0 0 auto 0;height:84px;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 28px 0;pointer-events:none;font-weight:500;font-size:14px;text-transform:uppercase;letter-spacing:.08em}
+.hdr{position:fixed;inset:0 0 auto 0;height:84px;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:22px 28px 0;pointer-events:none;font-family:var(--display);font-weight:800;font-variation-settings:'wdth' 78,'opsz' 96;font-size:clamp(16px,1.35vw,21px);text-transform:uppercase;letter-spacing:.02em}
 .hdr nav{display:flex;gap:26px;pointer-events:auto;color:var(--navc,var(--cream));transition:color .4s}
 .hdr nav a{position:relative}
 .hdr nav a:after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s}
@@ -21,7 +23,7 @@ body.menu-open .hdr nav{visibility:hidden}
 .ovl{position:fixed;inset:0;z-index:55;background:var(--red);color:var(--cream);clip-path:inset(0 0 100% 0);transition:clip-path .7s cubic-bezier(.8,0,.2,1);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding-top:150px;box-sizing:border-box}
 body.menu-open .ovl{clip-path:inset(0 0 0 0)}
 .ovl a.big{font-family:var(--display);font-weight:800;font-variation-settings:'wdth' 78,'opsz' 96;font-size:clamp(38px,min(6.4vw,8vh),96px);line-height:1.02;text-transform:uppercase;transform:translateY(40px);opacity:0;transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s,color .2s}
-.ovl a.big:hover{color:var(--yellow)}
+.ovl a.big:hover{color:var(--gold)}
 body.menu-open .ovl a.big{transform:none;opacity:1}
 body.menu-open .ovl a.big:nth-child(2){transition-delay:.08s}body.menu-open .ovl a.big:nth-child(3){transition-delay:.16s}body.menu-open .ovl a.big:nth-child(4){transition-delay:.24s}body.menu-open .ovl a.big:nth-child(5){transition-delay:.32s}
 .ovl .meta{margin-top:30px;text-align:center;font-size:15px;letter-spacing:.1em;text-transform:uppercase;color:#f3d9a8;opacity:0;transition:opacity .6s .4s}
@@ -71,7 +73,7 @@ html.static .seal svg{animation:none}
 .mockflag{position:fixed;left:10px;bottom:10px;z-index:59;background:var(--ink);color:#fff;font:700 11px/1 var(--sans);font-variation-settings:'wdth' 90,'opsz' 14;letter-spacing:.12em;text-transform:uppercase;padding:7px 10px;opacity:.75}
 
 @media(max-width:760px){
-.hdr{padding:18px 16px}.hdr nav{gap:14px;font-size:12px}.hdr nav .dk{display:none}
+.hdr{padding:18px 16px}.hdr nav{gap:14px;font-size:15px}.hdr nav .dk{display:none}
 .rib{font-size:16px;padding:12px 28px}
 .lead{font-size:17px;padding:0 6px}
 .side{grid-template-columns:1fr;gap:10px}.side small{text-align:center!important}
@@ -86,9 +88,9 @@ html.static .seal svg{animation:none}
  transition:width .65s var(--ease),height .65s var(--ease),border-radius .65s var(--ease)}
 .hmark.is-collapsed{width:var(--cW);height:var(--cH);transition:width .6s var(--ease) .55s,height .6s var(--ease) .55s}
 .hm-lines{position:absolute;left:50%;top:18px;width:var(--lw,86px);margin-left:calc(var(--lw,86px)/-2);display:flex;flex-direction:column;gap:8px;transition:transform .75s var(--ease);transform-origin:center}
-.hm-lines i{display:block;height:2px;background:#f7d270;transform-origin:center;transition:transform 1s var(--ease)}
+.hm-lines i{display:block;height:2px;background:var(--gold);transform-origin:center;transition:transform 1s var(--ease)}
 @media(hover:hover) and (pointer:fine){.hmark:hover .hm-lines{transform:scaleX(.8)}}
-.hmark:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.hmark:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
 .hmark:focus-visible .hm-lines{transform:scaleX(.8)}
 .hmark.is-collapsed .hm-lines{--lw:56px}
 body.menu-open .hm-lines i:first-child{transform:translate3d(0,5px,0) rotate(-8deg)}
@@ -153,7 +155,7 @@ section[id],.world,.visit .box h3{scroll-margin-top:var(--headClear)}
 
 /* ===================== reference pass (donmolinico.es) ===================== */
 /* header: bigger labels, text-roll hover */
-.hdr{font-size:clamp(14px,1.2vw,18px)}
+.hdr{font-size:clamp(16px,1.35vw,21px)}
 .hdr nav a.dk:after{display:none}
 .rl{display:inline-block;overflow:hidden;height:1.2em;line-height:1.2;vertical-align:top}
 .rl>span{display:block;transition:transform .55s cubic-bezier(.19,1,.22,1)}
@@ -256,3 +258,6 @@ body.menu-open .mockflag{display:none}
 #wd.txt{grid-template-columns:repeat(3,minmax(0,1fr));max-width:1180px}
 @media(max-width:900px){.dgrid.txt,#wd.txt{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:760px){.dgrid.txt,.dgrid.menu.txt,#wd.txt{display:grid;grid-template-columns:minmax(0,1fr);gap:0;margin-left:0;margin-right:0;padding:0}.dgrid.txt .dcard{padding:14px 0 16px}.dgrid.txt .dcard h3{font-size:18px}.dgrid.txt .dcard p{font-size:12.5px}}
+
+/* headline tracking: a little more air between letters (Alex, Dec 10) */
+.big{letter-spacing:.02em}

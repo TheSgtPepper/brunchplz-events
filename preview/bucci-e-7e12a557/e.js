@@ -25,11 +25,13 @@
     if(!hdr)return;
     var vw=document.documentElement.clientWidth;
     var l=lum(bgAt(Math.round(vw*.1),30)),r=lum(bgAt(Math.round(vw*.9),30));
-    var dark=((l+r)/2)<.5;
+    var cl=bgAt(Math.round(vw*.1),30),cr=bgAt(Math.round(vw*.9),30);function yel(c){return c.r>200&&c.g>140&&c.b<130&&c.r-c.b>110}
+    var dark=((l+r)/2)<.5,yl=yel(cl)||yel(cr);dark=yl?'y':dark;
     if(dark===lastTone)return;lastTone=dark;
     var cs=hdr.style;
-    if(dark){cs.setProperty('--navc','#f6f0e6');cs.setProperty('--navb','#141210')}
-    else{cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')}
+    /* Don Molinico gold #c4a263 nav (Alex, Dec 10); red on yellow panels where gold would vanish */
+    if(dark==='y'){cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')}
+    else{cs.setProperty('--navc','#c4a263');cs.setProperty('--navb','#141210')}
   }
   function onScroll(){
     var y=Math.max(0,window.scrollY);
@@ -143,4 +145,16 @@
       qshow(0);qrestart();
     }
   }
+})();
+
+// fan cards spread out from the middle as the section scrolls into view (Alex, Dec 10)
+(function(){
+  var fan=document.querySelector('.fan');if(!fan)return;
+  var Q=location.search;if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(Q))return;
+  var tick=false,last=-1;
+  function upd(){tick=false;var r=fan.getBoundingClientRect(),vh=innerHeight;
+    var p=(vh*.95-r.top)/(vh*.62);p=p<0?0:p>1?1:p;p=1-Math.pow(1-p,2);p=Math.round(p*1000)/1000;
+    if(p!==last){last=p;fan.style.setProperty('--f',p)}}
+  function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
+  addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
