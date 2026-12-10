@@ -162,15 +162,15 @@
 // history parallax: old-photo collage drifts slower than the page; wide trolley gets a slight depth offset (Alex, Dec 10)
 (function(){
   var sec=document.getElementById('history');if(!sec)return;
-  var bg=sec.querySelector('.hbg-in'),ph=sec.querySelector('.tw-in');if(!bg)return;
+  var bg=sec.querySelector('.hbg-in'),ph=sec.querySelector('.tw-in');if(!bg&&!ph)return;
   if(matchMedia('(prefers-reduced-motion: reduce)').matches||/[?&]static/.test(location.search))return;
   var tick=false;
   function upd(){tick=false;var r=sec.getBoundingClientRect(),vh=innerHeight;
     if(r.bottom<-50||r.top>vh+50)return;
     var c=(r.top+r.height/2-vh/2);
     var lim=r.height*.08;var by=Math.max(-lim,Math.min(lim,c*-.18));
-    bg.style.transform='translate3d(0,'+by.toFixed(1)+'px,0)';
-    if(ph)ph.style.transform='translate3d(0,'+(c*.05).toFixed(1)+'px,0)';}
+    if(bg)bg.style.transform='translate3d(0,'+by.toFixed(1)+'px,0)';
+    if(ph)ph.style.transform='translate3d(0,'+Math.max(-28,Math.min(28,c*.05)).toFixed(1)+'px,0)';}
   function req(){if(!tick){tick=true;requestAnimationFrame(upd)}}
   addEventListener('scroll',req,{passive:true});addEventListener('resize',req);upd();
 })();
