@@ -107,28 +107,7 @@
       var src=DISH_IMG[d.n], pic=src?'<img class="di" src="'+src+'" alt="'+esc(d.n)+'" width="800" height="1000">':'';
       return '<article class="dcard'+(src?' has-pic':'')+'" tabindex="0" style="--tb:'+c[0]+';--tf:'+c[1]+'"><div class="dt"><div class="mq" aria-hidden="true"><div class="mqi">'+lines+'</div></div>'+pic+(src?'':'<div class="dm dl" aria-hidden="true">'+ini+'</div>')+'</div><h3>'+esc(d.n)+'</h3><p>'+esc(d.t)+'</p></article>'}).join('');
   };
-  // stacked panels: each .stk sticks (bottom-aligned if taller than the screen) and the next slides over it
-  var stk=[].slice.call(document.querySelectorAll('.stk'));
-  function setStk(){
-    if(!stk.length)return;var vh=innerHeight,bb=document.querySelector('.bbar'),bh=(bb&&getComputedStyle(bb).display!='none')?bb.offsetHeight:0;
-    // bottom-align tall panels to the top of the mobile bottom bar so nothing hides behind it
-    stk.forEach(function(el){el.style.top=Math.min(0,vh-bh-el.offsetHeight)+'px'});
-  }
-  if(stk.length&&!rm){
-    setStk();addEventListener('resize',setStk);addEventListener('load',setStk);
-    if('ResizeObserver' in window){var ro=new ResizeObserver(setStk);stk.forEach(function(el){ro.observe(el)})}
-    // anchor links to a stacked panel: use its natural (unstuck) position
-    document.addEventListener('click',function(e){
-      var a=e.target.closest&&e.target.closest('a[href*="#"]');if(!a)return;
-      var m=(a.getAttribute('href')||'').match(/^(?:index\.html)?#(.+)$/);if(!m)return;
-      var el=document.getElementById(m[1]);if(!el||!el.classList.contains('stk'))return;
-      e.preventDefault();
-      var par=el.parentNode,y=par.getBoundingClientRect().top+window.scrollY,n=par.firstElementChild;
-      while(n&&n!==el){y+=n.offsetHeight;n=n.nextElementSibling}
-      var mt=parseFloat(getComputedStyle(el).scrollMarginTop)||0;
-      scrollTo({top:Math.max(0,y-mt),behavior:'smooth'});
-    });
-  }
+  // stacked panels now scroll normally (no sticky pinning) — nothing to do here
   window.__onScroll=onScroll;
   // review rotator under the hero
   var wrap=document.querySelector('[data-rotator]');

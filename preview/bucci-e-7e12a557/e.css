@@ -205,9 +205,9 @@ html.rm .mqi{animation:none}
  .dm{font-size:46px}.dcard h3{font-size:16px}.dcard p{font-size:12px}
 }
 
-/* stacked panels: each section slides over the one before it */
-.sec.stk{position:sticky;top:var(--headClear);border-radius:30px 30px 0 0;box-shadow:0 -22px 50px rgba(0,0,0,.14)}
-@media(max-width:760px){.stk{border-radius:22px 22px 0 0}}
+/* stacked panels: rounded card seam over the previous section; normal continuous scroll (no sticky pinning, Alex Dec 10) */
+.sec.stk{position:relative;margin-top:-30px;border-radius:30px 30px 0 0;box-shadow:0 -22px 50px rgba(0,0,0,.14)}
+@media(max-width:760px){.sec.stk{margin-top:-22px;border-radius:22px 22px 0 0}}
 html.static .sec.stk,html.rm .sec.stk,html.static .stk,html.rm .stk{position:relative!important;top:auto!important}
 
 
