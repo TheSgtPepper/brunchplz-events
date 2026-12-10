@@ -33,6 +33,18 @@
     if(dark==='y'){cs.setProperty('--navc','#b3202a');cs.setProperty('--navb','#f6f0e6')}
     else{cs.setProperty('--navc','#c4a263');cs.setProperty('--navb','#141210')}
   }
+  /* hero parallax (Alex, Dec 10: smooth on iPhone). Batched in rAF, cached nodes + height, no layout reads.
+     On touch screens (iOS Safari) the JS scroll-tug lags the native compositor scroll and looks jerky,
+     so there the photo scrolls natively and only the headline fades. */
+  var heroBg=document.querySelector('.hero-bg'),heroTx=document.querySelector('.hero-txt'),heroRaf=0,heroDone=false,
+      heroTouch=matchMedia('(hover: none) and (pointer: coarse)').matches;
+  function heroFx(){
+    heroRaf=0;if(!heroBg)return;
+    var vh=(document.querySelector('.hero')||{}).offsetHeight||innerHeight,y=Math.max(0,window.scrollY);
+    if(y>vh*1.2){if(heroDone)return;heroDone=true;y=vh*1.2}else heroDone=false;
+    if(!heroTouch){heroBg.style.transform='translate3d(0,'+(y*0.42).toFixed(1)+'px,0)';if(heroTx)heroTx.style.transform='translate3d(0,'+(-y*0.12).toFixed(1)+'px,0)'}
+    if(heroTx)heroTx.style.opacity=Math.max(0,1-y/(vh*0.85)).toFixed(3);
+  }
   function onScroll(){
     var y=Math.max(0,window.scrollY);
     if(tab){
@@ -41,8 +53,7 @@
       if(tab.classList.contains('no-anim')){requestAnimationFrame(function(){requestAnimationFrame(function(){tab.classList.remove('no-anim')})})}
     }
     if(!rm){
-      document.querySelectorAll('[data-par]').forEach(function(el){var r=el.getBoundingClientRect();el.style.transform='translate3d(0,'+(r.top*parseFloat(el.dataset.par))+'px,0)'});
-      var hb=document.querySelector('.hero-bg'),ht=document.querySelector('.hero-txt');if(hb){var hy=Math.min(y,innerHeight*1.2);hb.style.transform='translate3d(0,'+(hy*0.42).toFixed(1)+'px,0)';if(ht){ht.style.transform='translate3d(0,'+(-hy*0.12).toFixed(1)+'px,0)';ht.style.opacity=Math.max(0,1-hy/(innerHeight*0.85)).toFixed(3)}}
+      if(!heroRaf){heroRaf=requestAnimationFrame(heroFx)}
     }
     if(!tickN){tickN=requestAnimationFrame(function(){tickN=0;tone()})}
   }
