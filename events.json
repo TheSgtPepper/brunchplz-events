@@ -1,23 +1,7 @@
 {
- "generated": 1797060998,
+ "generated": 1797119874,
  "source": "Ticket Tailor (public event info only)",
  "events": [
-  {
-   "id": "ev_8798005",
-   "name": "BRUNCH, PLEASE!",
-   "theme": "",
-   "date": "2026-12-12",
-   "day": "Sat",
-   "time": "10AM",
-   "start_iso": "2026-12-12T10:00:00-05:00",
-   "label": "Sat Dec 12, 2026 10:00 AM",
-   "from_price": 28.0,
-   "left": 0,
-   "badge": "SOLD OUT",
-   "sold_out": true,
-   "url": "https://tickets.brunchplz.com/events/brickyardonmain/2339569",
-   "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8798005/chk/c386454ca44babec068c11acb358de72/"
-  },
   {
    "id": "ev_8798006",
    "name": "BRUNCH, PLEASE!",
@@ -188,7 +172,7 @@
    "start_iso": "2027-01-17T10:00:00-05:00",
    "label": "Sun Jan 17, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 45,
+   "left": 43,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426078",
@@ -316,7 +300,7 @@
    "start_iso": "2027-02-14T10:00:00-05:00",
    "label": "Sun Feb 14, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 47,
+   "left": 44,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471795",
