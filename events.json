@@ -1,5 +1,5 @@
 {
- "generated": 1797352848,
+ "generated": 1797407874,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -124,8 +124,8 @@
    "start_iso": "2027-01-10T10:00:00-05:00",
    "label": "Sun Jan 10, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 33,
-   "badge": "33 left",
+   "left": 27,
+   "badge": "27 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2424219",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9110194/chk/3061d71ed7ab710ae2d23a2ff796930a/"
