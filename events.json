@@ -1,5 +1,5 @@
 {
- "generated": 1797491109,
+ "generated": 1797516843,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -172,7 +172,7 @@
    "start_iso": "2027-01-23T10:00:00-05:00",
    "label": "Sat Jan 23, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 17,
+   "left": 12,
    "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426079",
