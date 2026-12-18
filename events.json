@@ -1,5 +1,5 @@
 {
- "generated": 1797592136,
+ "generated": 1797615525,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -204,8 +204,8 @@
    "start_iso": "2027-01-30T10:00:00-05:00",
    "label": "Sat Jan 30, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 40,
-   "badge": "40 left",
+   "left": 37,
+   "badge": "37 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426082",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9112860/chk/cba18473e2ba6ed00a0066d33c1849c8/"
