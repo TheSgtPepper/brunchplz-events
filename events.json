@@ -1,5 +1,5 @@
 {
- "generated": 1797717571,
+ "generated": 1797727538,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -524,7 +524,7 @@
    "start_iso": "2027-04-17T10:00:00-04:00",
    "label": "Sat Apr 17, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 47,
+   "left": 46,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2585491",
