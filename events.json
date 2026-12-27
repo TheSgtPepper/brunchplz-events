@@ -1,5 +1,5 @@
 {
- "generated": 1798400203,
+ "generated": 1798414900,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -172,7 +172,7 @@
    "start_iso": "2027-02-06T10:00:00-05:00",
    "label": "Sat Feb 6, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 19,
+   "left": 18,
    "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471792",
@@ -220,8 +220,8 @@
    "start_iso": "2027-02-14T10:00:00-05:00",
    "label": "Sun Feb 14, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 44,
-   "badge": "On sale",
+   "left": 32,
+   "badge": "32 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471795",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267217/chk/d51a3a890ff63f93f672926413534660/"
