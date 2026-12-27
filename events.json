@@ -1,23 +1,7 @@
 {
- "generated": 1798381487,
+ "generated": 1798400203,
  "source": "Ticket Tailor (public event info only)",
  "events": [
-  {
-   "id": "ev_8759622",
-   "name": "BRUNCH, PLEASE!",
-   "theme": "",
-   "date": "2026-12-27",
-   "day": "Sun",
-   "time": "10AM",
-   "start_iso": "2026-12-27T10:00:00-05:00",
-   "label": "Sun Dec 27, 2026 10:00 AM",
-   "from_price": 28.0,
-   "left": 0,
-   "badge": "SOLD OUT",
-   "sold_out": true,
-   "url": "https://tickets.brunchplz.com/events/brickyardonmain/2328669",
-   "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/8759622/chk/a720f21186f9be66fb47b3b0e97a6466/"
-  },
   {
    "id": "ev_9013320",
    "name": "BRUNCH, PLEASE!",
@@ -44,8 +28,8 @@
    "start_iso": "2027-01-03T10:00:00-05:00",
    "label": "Sun Jan 3, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 21,
-   "badge": "21 left",
+   "left": 18,
+   "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2424217",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9110192/chk/4aafc82a2d4dd783ecfa38e778e6bc62/"
@@ -140,8 +124,8 @@
    "start_iso": "2027-01-24T10:00:00-05:00",
    "label": "Sun Jan 24, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 42,
-   "badge": "On sale",
+   "left": 24,
+   "badge": "24 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426081",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9112859/chk/19ddcf80c539edd67bd050dc3cdf24a9/"
@@ -220,7 +204,7 @@
    "start_iso": "2027-02-13T10:00:00-05:00",
    "label": "Sat Feb 13, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 13,
+   "left": 5,
    "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471794",
