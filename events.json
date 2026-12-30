@@ -1,5 +1,5 @@
 {
- "generated": 1798631105,
+ "generated": 1798672607,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -28,8 +28,8 @@
    "start_iso": "2027-01-03T10:00:00-05:00",
    "label": "Sun Jan 3, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 21,
-   "badge": "21 left",
+   "left": 18,
+   "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2424217",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9110192/chk/4aafc82a2d4dd783ecfa38e778e6bc62/"
@@ -252,8 +252,8 @@
    "start_iso": "2027-02-21T10:00:00-05:00",
    "label": "Sun Feb 21, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 39,
-   "badge": "39 left",
+   "left": 37,
+   "badge": "37 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471797",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267219/chk/91f211c389e4413255de03ae437c0593/"
@@ -300,7 +300,7 @@
    "start_iso": "2027-03-06T10:00:00-05:00",
    "label": "Sat Mar 6, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 44,
+   "left": 41,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2522443",
@@ -460,7 +460,7 @@
    "start_iso": "2027-04-11T10:00:00-04:00",
    "label": "Sun Apr 11, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 47,
+   "left": 46,
    "badge": "On sale",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2585490",
