@@ -1,5 +1,5 @@
 {
- "generated": 1798584017,
+ "generated": 1798601197,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -236,8 +236,8 @@
    "start_iso": "2027-02-20T10:00:00-05:00",
    "label": "Sat Feb 20, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 42,
-   "badge": "On sale",
+   "left": 36,
+   "badge": "36 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471796",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267218/chk/98a1fbd401718fbc0ef6589b2fe3b65a/"
@@ -252,8 +252,8 @@
    "start_iso": "2027-02-21T10:00:00-05:00",
    "label": "Sun Feb 21, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 41,
-   "badge": "On sale",
+   "left": 39,
+   "badge": "39 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471797",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267219/chk/91f211c389e4413255de03ae437c0593/"
