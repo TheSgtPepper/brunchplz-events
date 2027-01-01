@@ -1,5 +1,5 @@
 {
- "generated": 1798756609,
+ "generated": 1798775005,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -92,8 +92,8 @@
    "start_iso": "2027-01-17T10:00:00-05:00",
    "label": "Sun Jan 17, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 36,
-   "badge": "36 left",
+   "left": 31,
+   "badge": "31 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426078",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9112857/chk/f872bb92ead66797a8bb61e952ea90a7/"
@@ -124,8 +124,8 @@
    "start_iso": "2027-01-24T10:00:00-05:00",
    "label": "Sun Jan 24, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 24,
-   "badge": "24 left",
+   "left": 14,
+   "badge": "Almost gone",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2426081",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9112859/chk/19ddcf80c539edd67bd050dc3cdf24a9/"
