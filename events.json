@@ -1,5 +1,5 @@
 {
- "generated": 1798836443,
+ "generated": 1798854913,
  "source": "Ticket Tailor (public event info only)",
  "events": [
   {
@@ -220,8 +220,8 @@
    "start_iso": "2027-02-14T10:00:00-05:00",
    "label": "Sun Feb 14, 2027 10:00 AM",
    "from_price": 28.0,
-   "left": 32,
-   "badge": "32 left",
+   "left": 30,
+   "badge": "30 left",
    "sold_out": false,
    "url": "https://tickets.brunchplz.com/events/brickyardonmain/2471795",
    "checkout_url": "https://tickets.brunchplz.com/checkout/view-event/id/9267217/chk/d51a3a890ff63f93f672926413534660/"
